@@ -27,11 +27,18 @@ python -m http.server 8080
 ### الشعار
 ضع صورتك في `assets/img/logo.png` (مربعة، خلفية كريمية أو شفافة). الشعار الحالي رسم مؤقت.
 
-## النشر (مجاني — بلا أي إعداد)
+## الرابط الدائم
+**https://mdpubgstore.github.io/lulua-hub/**
+
+مستضاف مجانًا على GitHub Pages (لا ينتهي، ولا يحتاج تجديد):
+- المستودع: `github.com/mdpubgstore/lulua-hub` (عام).
+- النشر تلقائي عبر GitHub Actions عند كل `push` على `main`.
+- المفتاح **غير موجود** في المستودع: يُحقن وقت البناء من `secrets.GEMINI_KEY`.
+
+### نشر على استضافة أخرى (اختياري)
 الموقع ثابت بالكامل، والدردشة تعمل مباشرة بلا سيرفر:
 - **Vercel Drop**: `vercel.com/drop` → اختر ملف ZIP.
 - **Netlify Drop**: `app.netlify.com/drop` → اختر ملف ZIP.
-- **GitHub Pages / Cloudflare Pages** (ارفع الملفات كما هي).
 
 بعد النشر: افتح `resources.html` → **باركود الصفحة** → **تحميل PNG**.
 
