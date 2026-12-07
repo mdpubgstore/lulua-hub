@@ -1,0 +1,382 @@
+/* ===== نافذة الدردشة داخل الصفحة الرئيسية ===== */
+.sheet[hidden] { display: none; }
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 33, 73, .38);
+  backdrop-filter: blur(3px);
+  animation: sheetFade .25s ease both;
+}
+
+.sheet-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  height: 92dvh;
+  max-height: 92dvh;
+  overflow: hidden;
+  background: var(--cream);
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -24px 60px -24px rgba(11, 33, 73, .55);
+  animation: sheetUp .32s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+@media (min-width: 640px) {
+  .sheet { align-items: center; padding: 24px; }
+  .sheet-panel {
+    height: min(86dvh, 760px);
+    max-height: min(86dvh, 760px);
+    border-radius: 26px;
+  }
+}
+
+html.sheet-open, body.sheet-open { overflow: hidden; }
+
+/* ===== الشريط العلوي ===== */
+.sheet-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(252, 244, 219, .94);
+  backdrop-filter: blur(8px);
+}
+
+.sheet-btn {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.sheet-btn:hover { color: var(--cream); background: var(--navy); }
+
+.sheet-who {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sheet-who img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  background: var(--cream);
+  object-fit: contain;
+}
+.sheet-who b {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.3;
+  direction: ltr;
+  text-align: right;
+}
+.sheet-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sheet-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+}
+.sheet-status.busy i {
+  background: var(--salmon);
+  box-shadow: 0 0 0 3px rgba(232, 109, 81, .18);
+}
+
+/* ===== الرسائل ===== */
+.sheet-feed {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 33, 73, .2) transparent;
+}
+
+.sheet-feed .msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  animation: msgPop .22s ease both;
+}
+.sheet-feed .msg.user { flex-direction: row-reverse; }
+
+.sheet-feed .pic {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1.5px solid var(--navy);
+  background: var(--cream);
+}
+.sheet-feed .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.sheet-feed .bubble {
+  max-width: 82%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px -12px rgba(11, 33, 73, .5);
+}
+.sheet-feed .msg.user .bubble {
+  color: var(--white);
+  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  border-color: transparent;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 5px;
+}
+.sheet-feed .msg.ai .bubble {
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 5px;
+}
+
+.sheet-feed .bubble.note { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+.sheet-feed .msg.err .bubble {
+  color: #8a2c17;
+  background: #fdece7;
+  border-color: #f3c3b6;
+}
+
+.sheet-feed .retry {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--salmon);
+  background: #fff;
+  border: 1px solid #f3c3b6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sheet-feed .dots { display: inline-flex; gap: 4px; padding: 4px 2px; }
+.sheet-feed .dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(11, 33, 73, .35);
+  animation: sheetBop 1.1s infinite;
+}
+.sheet-feed .dots i:nth-child(2) { animation-delay: .15s; }
+.sheet-feed .dots i:nth-child(3) { animation-delay: .3s; }
+
+/* ===== اقتراحات ===== */
+.sheet-suggest {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 6px 14px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sheet-suggest::-webkit-scrollbar { display: none; }
+.sheet-suggest.hide { display: none; }
+
+.sheet-suggest button {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.sheet-suggest button:hover { color: var(--salmon); border-color: var(--salmon); }
+
+/* ===== الإدخال ===== */
+.sheet-form {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(252, 244, 219, .96);
+  backdrop-filter: blur(8px);
+}
+
+.sheet-form textarea {
+  flex: 1 1 auto;
+  min-height: 46px;
+  max-height: 130px;
+  padding: 11px 15px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--navy);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 23px;
+  outline: 0;
+  resize: none;
+  transition: border-color .2s;
+}
+.sheet-form textarea:focus { border-color: var(--salmon); }
+.sheet-form textarea::placeholder { color: rgba(11, 33, 73, .4); }
+
+.sheet-send {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(232, 109, 81, .95);
+  transition: transform .2s, opacity .2s;
+}
+.sheet-send:hover { transform: translateY(-2px); }
+.sheet-send:disabled { opacity: .45; transform: none; cursor: not-allowed; }
+
+/* ===== تنبيه ===== */
+.sheet-toast {
+  position: absolute;
+  bottom: 96px;
+  left: 50%;
+  z-index: 5;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--cream);
+  background: var(--navy);
+  border-radius: 999px;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s, transform .22s;
+}
+.sheet-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@keyframes sheetUp { from { opacity: 0; transform: translateY(40px); } }
+@keyframes sheetFade { from { opacity: 0; } }
+@keyframes msgPop { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sheetBop { 50% { transform: translateY(-3px); opacity: .45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet::before, .sheet-panel, .sheet-feed .msg,
+  .sheet-feed .dots i { animation: none !important; }
+}
+
+/* ===== إرفاق صورة ===== */
+.sheet-attach-strip {
+  flex: 0 0 auto;
+  display: flex;
+  padding: 8px 12px 0;
+  background: rgba(252, 244, 219, .96);
+}
+.sheet-attach-strip[hidden] { display: none; }
+
+.sheet-attach-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.sheet-attach-chip img {
+  width: 40px; height: 40px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.sheet-attach-chip span {
+  font-size: 12px;
+  font-weight: 800;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet-attach-chip button {
+  width: 24px; height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  background: rgba(11, 33, 73, .07);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sheet-form .sheet-attach {
+  flex: 0 0 auto;
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.sheet-form .sheet-attach:hover { color: var(--salmon); border-color: var(--salmon); }
+
+.sheet-feed .bubble .shot {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  margin-bottom: 6px;
+  border-radius: 12px;
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>الملفات والأدوات — AI- @L-ai-dsh</title>
+<meta name="description" content="ملفات الشروحات، الأدوات، إضافات النماذج والروابط." />
+<meta name="theme-color" content="#070b14" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="apple-touch-icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<a class="home" href="index.html" aria-label="الصفحة الرئيسية">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+  الرئيسية
+</a>
+
+<button class="theme" id="themeBtn" type="button" aria-label="تبديل المظهر">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+  </svg>
+</button>
+
+<main class="wrap">
+
+  <!-- ===== الهوية ===== -->
+  <header class="hero">
+    <div class="avatar">
+      <img src="assets/img/logo.png" alt="الشعار" width="132" height="132" />
+    </div>
+    <h1 id="name">لؤلؤة</h1>
+    <p class="role" id="role"></p>
+    <p class="bio" id="bio"></p>
+
+    <div class="actions">
+      <button class="btn primary" id="qrBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4M14 20h.01"/></svg>
+        باركود الصفحة
+      </button>
+      <button class="btn" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        مشاركة
+      </button>
+    </div>
+
+    <nav class="socials" id="socials" aria-label="حساباتي"></nav>
+  </header>
+
+  <!-- ===== البحث والتصنيفات ===== -->
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث عن أداة، ملف، حلقة…" autocomplete="off" />
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" id="chips" role="tablist" aria-label="تصنيفات"></div>
+  </div>
+
+  <!-- ===== العناصر ===== -->
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <p class="empty" id="empty" hidden>
+    لا يوجد شيء بهذا الاسم — جرّب كلمة أخرى.
+  </p>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="foot">
+    <span id="count"></span>
+    <span>آخر تحديث <b id="updated"></b></span>
+  </footer>
+</main>
+
+<!-- ===== نافذة الباركود ===== -->
+<div class="sheet" id="qrSheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <button class="sheet-x" id="qrClose" type="button" aria-label="إغلاق">✕</button>
+    <h2 id="qrTitle">باركود الصفحة</h2>
+    <p class="sheet-hint">ضعه في نهاية الفيديو، وامسحه للوصول لكل الملفات والأدوات.</p>
+    <div class="qr-box"><div id="qrCanvas"></div></div>
+    <p class="qr-url" id="qrUrl"></p>
+    <div class="sheet-actions">
+      <button class="btn primary" id="qrDownload" type="button">تحميل PNG</button>
+      <button class="btn" id="qrCopy" type="button">نسخ الرابط</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/vendor/qrcode-utf8.js"></script>
+<script src="content.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

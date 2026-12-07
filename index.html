@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI- @L-ai-dsh</title>
+<meta name="description" content="شروحات وأدوات الذكاء الاصطناعي — ملفات، مهارات، استشارات وطلبات مجانية." />
+<meta name="theme-color" content="#fcf4db" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="apple-touch-icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="assets/css/bio.css" />
+<link rel="stylesheet" href="assets/css/chat-sheet.css" />
+</head>
+<body>
+
+<main class="card">
+
+  <!-- الهوية -->
+  <header class="header">
+    <div class="logo">
+      <img src="assets/img/logo.png" alt="الشعار" width="116" height="116" />
+    </div>
+    <h1 class="brand">AI- @L-ai-dsh</h1>
+    <p class="tagline"></p>
+    <p class="bio"></p>
+    <nav class="socials" id="socials" aria-label="حساباتي"></nav>
+  </header>
+
+  <!-- الأزرار الرئيسية -->
+  <div class="main" id="main"></div>
+
+  <!-- الأزرار الفرعية -->
+  <div class="grid" id="grid"></div>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="assets/img/logo.png" alt="" width="58" height="58" />
+    </div>
+    <p class="footer-text"></p>
+    <a class="wa" id="wa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2l-.6.8c-.2.2-.4.3-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.1-.6l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 3.2 1.2 3.2.8 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4ZM12 21.5a9.4 9.4 0 0 1-4.8-1.3L3.5 21l.9-3.5A9.5 9.5 0 1 1 12 21.5Z"/></svg>
+      <span>تواصل معنا عبر الواتس اب</span>
+    </a>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- نافذة الدردشة الفورية -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="الدردشة الفورية">
+  <div class="sheet-panel">
+
+    <header class="sheet-top">
+      <button class="sheet-btn" id="sheet-close" type="button" aria-label="إغلاق الدردشة">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="sheet-who">
+        <img id="sheet-logo" src="assets/img/logo.png" alt="" width="40" height="40" />
+        <div>
+          <b>AI- @L-ai-dsh</b>
+          <span class="sheet-status" id="sheet-status"><i></i> مساعد ذكي</span>
+        </div>
+      </div>
+      <button class="sheet-btn" id="sheet-clear" type="button" aria-label="محادثة جديدة" title="محادثة جديدة">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9L17.5 7M10 11v6M14 11v6"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet-feed" id="sheet-feed" aria-live="polite" aria-label="المحادثة"></div>
+
+    <div class="sheet-suggest" id="sheet-suggest"></div>
+
+    <div class="sheet-attach-strip" id="sheet-attach-preview" hidden>
+      <div class="sheet-attach-chip">
+        <img id="sheet-attach-thumb" alt="" />
+        <span id="sheet-attach-name">صورة</span>
+        <button type="button" id="sheet-attach-remove" aria-label="إزالة الصورة">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <form class="sheet-form" id="sheet-form" autocomplete="off">
+      <button class="sheet-attach" id="sheet-attach-btn" type="button" aria-label="إرفاق صورة" title="إرفاق صورة">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 16.5 5-4 4 3 3-2 4 4"/></svg>
+      </button>
+      <input type="file" id="sheet-attach-file" accept="image/*" hidden />
+      <textarea id="sheet-input" rows="1" maxlength="1000" placeholder="اكتب سؤالك…" enterkeyhint="send" aria-label="رسالتك"></textarea>
+      <button class="sheet-send" id="sheet-send" type="submit" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
+      </button>
+    </form>
+
+    <div class="sheet-toast" id="sheet-toast" role="status" aria-live="polite"></div>
+
+  </div>
+</div>
+
+<noscript><p style="text-align:center;font-weight:700">فعّل JavaScript لعرض الأزرار.</p></noscript>
+
+<script src="content.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/bio.js"></script>
+<script src="assets/js/chat-sheet.js"></script>
+</body>
+</html>
