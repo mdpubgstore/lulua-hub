@@ -5,6 +5,41 @@
   const C = window.CHAT || {};
   const MAX_TURNS = 12;
 
+  /* عبارة الدعم الفني — تُضاف حرفيًا كما هي عند الحاجة */
+  const SUPPORT_LINE =
+    "ويمكنك التواصل مع الدعم الفني عبر: واتساب https://api.whatsapp.com/send/?phone=966508881266 — تلجرام https://t.me/mdpubg90";
+  const SUPPORT_ALREADY = /api\.whatsapp\.com\/send|t\.me\/mdpubg90|التواصل مع الدعم الفني/i;
+  const NEED_PRICE = /(سعر|أسعار|بكم|كم\s*(أدفع|ادفع|الدفع|تكلف|تكلفة)|تكلفة|ميزانية|\bprice\b|\bcost\b|how much)/i;
+  const NEED_TIME = /(مدة|كم\s*(يستغرق|يوم|أسبوع|شهر|ساعة)|موعد التسليم|deadline|how long|duration|delivery time)/i;
+  const NEED_PRIVACY = /(خصوصية|صوري|صورتي|بياناتي|تحفظ|تحفظون|تحتفظون|privacy|my data|my images|my photos)/i;
+  const NEED_CONTACT = /(تواصل|أتواصل|اتواصل|رقم|واتس|واتساب|وتساب|تلجرام|تليجرام|دعم فني|\bsupport\b|\bcontact\b|whatsapp|telegram)/i;
+  const UNSURE = /(لا أستطيع التحقق|لا يمكنني التحقق|غير متوفر|غير مؤكد|لا تتوفر|لا أعرف|لست متأكد|حسب سياسة|راجع سياسة|قد تتغير)/i;
+
+  function lastUserText(messages) {
+    const list = (messages || []).filter((m) => m && m.role === "user" && !m.err);
+    const last = list[list.length - 1];
+    if (!last) return "";
+    if (typeof last.text === "string" && last.text) return last.text;
+    if (Array.isArray(last.content)) {
+      return last.content.map((p) => (p && p.text) || "").join(" ");
+    }
+    return "";
+  }
+
+  /* ضمان وجود عبارة الدعم في الحالات التي تتطلبها تعليمات المساعد */
+  function addSupport(reply, messages) {
+    const text = (reply || "").trim();
+    if (!text || SUPPORT_ALREADY.test(text)) return text;
+    const q = lastUserText(messages);
+    const needed =
+      NEED_PRICE.test(q) ||
+      NEED_TIME.test(q) ||
+      NEED_PRIVACY.test(q) ||
+      NEED_CONTACT.test(q) ||
+      UNSURE.test(text);
+    return needed ? text + "\n\n" + SUPPORT_LINE : text;
+  }
+
   function buildHistory(messages) {
     return [
       { role: "system", content: C.system || "" },
@@ -261,7 +296,7 @@
             err.vision = true;
             throw err;
           }
-          return reply;
+          return addSupport(reply, messages);
         } catch (e) {
           lastErr = e;
           if (e.skip) continue;
@@ -281,5 +316,5 @@
     throw lastErr;
   }
 
-  window.AI = { MAX_TURNS, buildHistory, ask, askWithRetry, endpoints, readImage };
+  window.AI = { MAX_TURNS, buildHistory, ask, askWithRetry, endpoints, readImage, addSupport };
 })();
