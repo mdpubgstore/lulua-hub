@@ -105,6 +105,12 @@
     return null;
   }
 
+  /* قائمة النماذج: الأساسي ثم البدائل عند الازدحام */
+  function modelList() {
+    const list = Array.isArray(C.models) && C.models.length ? C.models : [C.model];
+    return list.filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
+  }
+
   function busyError(res) {
     const err = new Error("busy");
     err.busy = true;
@@ -115,7 +121,7 @@
   const SKIP = [400, 401, 403, 404, 405, 501, 502, 503, 504];
 
   /* قراءة رابط فعليًا عبر أداة urlContext في Gemini */
-  async function askUrl(history, ctrl) {
+  async function askUrl(history, ctrl, modelName) {
     const uctrl = new AbortController();
     const utimer = setTimeout(() => uctrl.abort(), 20000);
     const onAbort = () => uctrl.abort();
@@ -134,7 +140,7 @@
 
       const url =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(C.model || "gemini-3.1-flash-lite") +
+        encodeURIComponent(modelName || C.model || "gemini-3.6-flash") +
         ":generateContent?key=" +
         encodeURIComponent(C.key);
 
@@ -182,12 +188,12 @@
     }
   }
 
-  async function ask(history, endpoint) {
+  async function ask(history, endpoint, modelName) {
+    const direct = /generativelanguage\.googleapis\.com/.test(endpoint) && C.key;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 60000);
+    const timer = setTimeout(() => ctrl.abort(), direct ? 45000 : 25000);
 
     try {
-      const direct = /generativelanguage\.googleapis\.com/.test(endpoint) && C.key;
       const hasImage = history.some((m) => Array.isArray(m.content));
       // المصادر البديلة لا تدعم الصور → تجاوزها عند وجود صورة
       if (hasImage && !direct) {
@@ -199,7 +205,7 @@
       // رابط في المحادثة → اقرأ الصفحة فعليًا (Gemini urlContext)
       if (direct && !hasImage && lastUrl(history)) {
         try {
-          return await askUrl(history, ctrl);
+          return await askUrl(history, ctrl, modelName);
         } catch (e) {
           // فشل الجلب أو انتهت المدة → أجب نصيًا بصراحة بدل التعليق
           if (!(e.timeout || e.skip)) throw e;
@@ -216,7 +222,7 @@
           headers,
           signal: ctrl.signal,
           body: JSON.stringify({
-            model: direct ? C.model || "gemini-3.1-flash-lite" : "openai",
+            model: direct ? modelName || C.model || "gemini-3.6-flash" : "openai",
             messages: history,
           }),
         });
@@ -272,7 +278,7 @@
   async function askWithRetry(messages, onNote) {
     const history = buildHistory(messages);
     const hasImage = history.some((m) => Array.isArray(m.content));
-    const MAX_RETRIES = 3;
+    const MAX_RETRIES = 2;
     const list = endpoints();
     let lastErr;
 
@@ -280,20 +286,24 @@
       let busy = false;
 
       for (const endpoint of list) {
-        try {
-          const reply = await ask(history, endpoint);
-          // بعض المصادر ترد نصًا يفيد بعدم دعم الصور — رسالة واضحة بدل عرضها للمستخدم
-          if (hasImage && /does not support image input/i.test(reply)) {
-            const err = new Error("vision");
-            err.vision = true;
-            throw err;
+        const direct = /generativelanguage\.googleapis\.com/.test(endpoint) && C.key;
+        const tries = direct ? modelList() : [null];
+        for (const modelName of tries) {
+          try {
+            const reply = await ask(history, endpoint, modelName);
+            // بعض المصادر ترد نصًا يفيد بعدم دعم الصور — رسالة واضحة بدل عرضها للمستخدم
+            if (hasImage && /does not support image input/i.test(reply)) {
+              const err = new Error("vision");
+              err.vision = true;
+              throw err;
+            }
+            return addSupport(reply, messages);
+          } catch (e) {
+            lastErr = e;
+            if (e.skip) continue;
+            if (e.busy) { busy = true; continue; }
+            throw e;
           }
-          return addSupport(reply, messages);
-        } catch (e) {
-          lastErr = e;
-          if (e.skip) continue;
-          if (e.busy) { busy = true; continue; }
-          throw e;
         }
       }
 
