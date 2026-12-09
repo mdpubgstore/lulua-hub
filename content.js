@@ -42,9 +42,9 @@ window.CHAT = {
   /* مصدر Gemini المجاني — يعمل مباشرة من المتصفح بلا سيرفر */
   api: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
   key: "",
-  model: "gemini-3.6-flash",
+  model: "gemini-flash-lite-latest",
   /* نماذج بديلة عند ازدحام النموذج الأساسي — كلها تدعم الصور */
-  models: ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-lite-latest"],
+  models: ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.6-flash"],
 
   /* وسيط اختياري (Netlify/Vercel): يخفي المفتاح إن أردت لاحقًا */
   proxy: "/api/chat",

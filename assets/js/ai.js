@@ -191,7 +191,7 @@
   async function ask(history, endpoint, modelName) {
     const direct = /generativelanguage\.googleapis\.com/.test(endpoint) && C.key;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), direct ? 45000 : 25000);
+    const timer = setTimeout(() => ctrl.abort(), direct ? 30000 : 20000);
 
     try {
       const hasImage = history.some((m) => Array.isArray(m.content));
