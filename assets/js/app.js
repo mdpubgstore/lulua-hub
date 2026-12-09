@@ -146,9 +146,11 @@
     });
 
     empty.hidden = shown > 0;
-    empty.textContent = items.length
-      ? "لا يوجد شيء بهذا الاسم — جرّب كلمة أخرى."
-      : "لا توجد ملفات بعد — سيُضاف الجديد قريبًا.";
+    empty.textContent = !items.length
+      ? "لا توجد ملفات بعد — سيُضاف الجديد قريبًا."
+      : query.trim()
+        ? "لا يوجد شيء بهذا الاسم — جرّب كلمة أخرى."
+        : "لا توجد عناصر في هذا القسم بعد.";
     $("count").textContent =
       shown === items.length
         ? `${items.length} عنصرًا في الصفحة`
@@ -282,7 +284,7 @@
 
   /* ---------- تشغيل ---------- */
   const wanted = new URLSearchParams(location.search).get("cat");
-  if (wanted && cats.some((c) => c.key === wanted)) {
+  if (wanted && TYPES[wanted]) {
     activeCat = wanted;
     chipsBox.querySelectorAll(".chip").forEach((x) =>
       x.setAttribute("aria-selected", String(x.dataset.cat === wanted))
