@@ -26,7 +26,7 @@ window.PROFILE = {
 
   grid: [
     { label: "الملفات", icon: "folder", url: "resources.html" },
-    { label: "المهارات", icon: "brain", url: "resources.html?cat=model" },
+    { label: "المهارات", icon: "brain", url: "resources.html?cat=skill" },
     { label: "الطلبات المجانية", icon: "gift", url: "", full: true },
   ],
 
@@ -104,6 +104,15 @@ window.SITE = {
   ],
 
   items: [
+    {
+      type: "skill",
+      title: "مهارة مراجعة الصور — Image Review",
+      desc: "ملف تعليمات لتعديل الصور بأمان: مراجعة قبل/بعد، قياس المواضع، منع التداخل، فحص الحواف، ثم تسليم. يشمل طريقة إضافتها في ChatGPT وClaude وGemini وأي نموذج.",
+      keywords: "مهارة skill مراجعة صور image review تعديل شعار باركود لقطة شاشة chatgpt claude gemini",
+      tag: "مهارة",
+      url: "assets/files/image-review.skill.md",
+      download: true,
+    },
     {
       type: "video",
       title: "الحلقة 1 — الفرق بين الذكاء العادي والوكيل",

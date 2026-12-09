@@ -13,6 +13,7 @@
     file: { label: "ملف", icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' },
     tool: { label: "أداة", icon: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.8 2.8 0 0 1-4-4z"/><path d="M17.5 3.5 21 7l-2.3 2.3-3.5-3.5z"/>' },
     model: { label: "إضافة نموذج", icon: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9zM12 2v2M12 20v2M2 12h2M20 12h2"/>' },
+    skill: { label: "مهارة", icon: '<path d="M12 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 7 17a3 3 0 0 0 5 2 3 3 0 0 0 5-2 3 3 0 0 0 0-5.8A3 3 0 0 0 15 6a3 3 0 0 0-3-3z"/><path d="M12 12v7"/>' },
     link: { label: "رابط", icon: '<path d="M10 13a5 5 0 0 0 7.1 0l1.4-1.4a5 5 0 0 0-7-7L10.4 6"/><path d="M14 11a5 5 0 0 0-7.1 0l-1.4 1.4a5 5 0 0 0 7 7L13.6 18"/>' },
   };
 
@@ -95,10 +96,15 @@
 
     const hasUrl = typeof it.url === "string" && it.url.trim().length > 0;
     const action = hasUrl
-      ? `<a class="open" href="${escapeAttr(it.url)}" target="_blank" rel="noopener noreferrer">
-           فتح
-           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-         </a>`
+      ? (it.download
+        ? `<a class="open" href="${escapeAttr(it.url)}" download>
+             تنزيل
+             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M5 19h14"/></svg>
+           </a>`
+        : `<a class="open" href="${escapeAttr(it.url)}" target="_blank" rel="noopener noreferrer">
+             فتح
+             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+           </a>`)
       : `<span class="pending">بانتظار الرابط</span>`;
 
     el.innerHTML = `
