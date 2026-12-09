@@ -2,8 +2,16 @@
   "use strict";
 
   const S = window.SITE || { items: [], profile: {} };
+  /* كل قسم يقرأ بياناته المستقلة فقط — لا تداخل بين الأقسام */
+  const SECTIONS = {
+    file: { key: "files", label: "ملفات" },
+    skill: { key: "skills", label: "مهارات" },
+  };
+  const wanted = new URLSearchParams(location.search).get("cat");
+  const section = SECTIONS[wanted];
+  const source = section && Array.isArray(S[section.key]) ? S[section.key] : S.items;
   /* لا تُعرض إلا العناصر التي لها رابط/ملف فعلي */
-  const items = (S.items || []).filter(
+  const items = (source || []).filter(
     (it) => typeof it.url === "string" && it.url.trim().length > 0
   );
   const profile = S.profile || {};
@@ -51,6 +59,8 @@
       .filter((k) => counts[k])
       .map((k) => ({ key: k, label: TYPES[k].label, n: counts[k] }))
   );
+
+  if (!items.length) chipsBox.hidden = true;
 
   cats.forEach((c, i) => {
     const b = document.createElement("button");
@@ -147,7 +157,9 @@
 
     empty.hidden = shown > 0;
     empty.textContent = !items.length
-      ? "لا توجد ملفات بعد — سيُضاف الجديد قريبًا."
+      ? section
+        ? `لا توجد ${section.label} بعد — سيُضاف الجديد قريبًا.`
+        : "لا توجد عناصر بعد — سيُضاف الجديد قريبًا."
       : query.trim()
         ? "لا يوجد شيء بهذا الاسم — جرّب كلمة أخرى."
         : "لا توجد عناصر في هذا القسم بعد.";
@@ -283,7 +295,6 @@
   });
 
   /* ---------- تشغيل ---------- */
-  const wanted = new URLSearchParams(location.search).get("cat");
   if (wanted && TYPES[wanted]) {
     activeCat = wanted;
     chipsBox.querySelectorAll(".chip").forEach((x) =>
