@@ -140,6 +140,9 @@
     });
 
     empty.hidden = shown > 0;
+    empty.textContent = items.length
+      ? "لا يوجد شيء بهذا الاسم — جرّب كلمة أخرى."
+      : "لا توجد ملفات بعد — سيُضاف الجديد قريبًا.";
     $("count").textContent =
       shown === items.length
         ? `${items.length} عنصرًا في الصفحة`
