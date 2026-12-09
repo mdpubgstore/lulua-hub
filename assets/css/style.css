@@ -275,6 +275,7 @@ html[data-theme="light"] .btn.primary { color: #fff; }
   scrollbar-width: none;
 }
 .chips::-webkit-scrollbar { display: none; }
+.chips[hidden] { display: none; }
 
 .chip {
   flex: 0 0 auto;
