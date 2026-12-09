@@ -255,6 +255,22 @@ body {
 }
 .grid-btn.full { grid-column: span 2; }
 
+/* عدّاد القسم */
+.grid-btn .count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy);
+  background: rgba(232, 109, 81, .16);
+  border-radius: 999px;
+}
+
 /* ===== التذييل ===== */
 .footer {
   width: 100%;

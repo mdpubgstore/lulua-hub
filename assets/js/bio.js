@@ -96,9 +96,24 @@
   });
 
   /* ---------- الشبكة ---------- */
+  /* عدّاد لكل قسم: يعتمد على العناصر التي لها ملف/رابط فعلي فقط */
+  const S = window.SITE || {};
+  const liveItems = (S.items || []).filter(
+    (it) => typeof it.url === "string" && it.url.trim().length > 0
+  );
+  const sectionCount = (url) => {
+    if (!url) return null;
+    const m = /[?&]cat=([a-z]+)/.exec(url);
+    if (m) return liveItems.filter((it) => it.type === m[1]).length;
+    if (/resources\.html$/.test(url)) return liveItems.length;
+    return null;
+  };
+
   const grid = $("#grid");
   (P.grid || []).forEach((b) => {
-    const el = node("a", "grid-btn" + (b.full ? " full" : ""), `<span>${b.label}</span>` + icon(b.icon, 19));
+    const n = sectionCount(b.url);
+    const badge = n ? `<span class="count" aria-label="${n} عنصر">${n}</span>` : "";
+    const el = node("a", "grid-btn" + (b.full ? " full" : ""), `<span>${b.label}</span>` + badge + icon(b.icon, 19));
     bind(el, b.url, b.label);
     grid.appendChild(el);
   });
