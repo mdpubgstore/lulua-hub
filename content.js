@@ -128,7 +128,7 @@ window.SITE = {
     {
       type: "skill",
       title: "مهارة مراجعة الصور — Image Review",
-      desc: "ملف تعليمات لتعديل الصور بأمان: مراجعة قبل/بعد، قياس المواضع، منع التداخل، فحص الحواف، ثم تسليم. يشمل طريقة إضافتها في ChatGPT وClaude وGemini وأي نموذج.",
+      desc: "ملف تعليمات لتعديل الصور بأمان: مراجعة قبل/بعد، قياس المواضع، منع التداخل، فحص الحواف، ثم تسليم. التثبيت: نزّل الملف ← انسخ النص ← الصقه في تعليمات النموذج (ChatGPT / Claude / Gemini) أو ضعه في .opencode/skills/image-review/SKILL.md ← اكتب: طبّق مهارة مراجعة الصور.",
       keywords: "مهارة skill مراجعة صور image review تعديل شعار باركود لقطة شاشة chatgpt claude gemini",
       tag: "مهارة",
       url: "assets/files/image-review.skill.md",
