@@ -215,8 +215,8 @@
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
-    if (file.size > 15 * 1024 * 1024) {
-      toast("الصورة كبيرة — اختر أصغر من ١٥ م.ب");
+    if (file.size > 5 * 1024 * 1024) {
+      toast("الصورة كبيرة — اختر أصغر من ٥ م.ب");
       clearAttachment();
       return;
     }

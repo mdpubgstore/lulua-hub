@@ -13,7 +13,7 @@ window.PROFILE = {
 
   socials: [
     { label: "واتساب", icon: "whatsapp", url: "https://api.whatsapp.com/send/?phone=966508881266&text&app_absent=0" },
-    { label: "تلجرام", icon: "telegram", url: "http://t.me/mdpubg90" },
+    { label: "تلجرام", icon: "telegram", url: "https://t.me/mdpubg90" },
     { label: "تيك توك", icon: "tiktok", url: "" },
     { label: "إنستغرام", icon: "instagram", url: "" },
     { label: "يوتيوب", icon: "youtube", url: "" },
