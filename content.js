@@ -39,20 +39,19 @@ window.PROFILE = {
 
 /* صفحة الدردشة الذكية (chat.html + نافذة index.html) */
 window.CHAT = {
-  /* مصدر Gemini المجاني — يعمل مباشرة من المتصفح بلا سيرفر */
+  /* الوسيط السحابي يحتفظ بالمفتاح على السيرفر — لا مفتاح في الواجهة */
   api: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
   key: "",
   model: "gemini-flash-lite-latest",
   /* نماذج بديلة عند ازدحام النموذج الأساسي — كلها تدعم الصور */
   models: ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.6-flash"],
 
-  /* وسيط اختياري (Netlify/Vercel): يخفي المفتاح إن أردت لاحقًا */
-  proxy: "/api/chat",
+  /* وسيط Vercel الآمن (api/chat.js) — يخفي المفتاح ويحدّ من الإساءة */
+  proxy: "https://lulua-chat.vercel.app/api/chat",
 
   /* بديل يعمل بلا مفتاح إذا فشل كل ما سبق */
   fallback: "https://text.pollinations.ai/openai",
 
-  /* المفتاح ظاهر في الصفحة (موقع ثابت). لإخفائه: انشر الوسيط واحذف key أعلاه. */
   /* المرجع المعرفي في assets/js/kb.js (window.KB_TEXT) — يُحمَّل قبل هذا الملف. */
   system: [
     "أنت «AI- @L-ai-dsh»، مساعد ودود متخصص في الذكاء الاصطناعي وأدواته وصناعة المحتوى والفيديو والدعم التقني.",

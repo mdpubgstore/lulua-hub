@@ -20,22 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Inject chat key
-        env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-        run: |
-          python3 - <<'PY'
-          import os, re
-          key = os.environ.get("GEMINI_KEY", "")
-          if not key:
-              raise SystemExit("GEMINI_KEY secret is missing")
-          path = "content.js"
-          src = open(path, encoding="utf-8").read()
-          src = re.sub(r'key:\s*"[^"]*"', 'key: "' + key + '"', src, count=1)
-          open(path, "w", encoding="utf-8").write(src)
-          print("injected:", path)
-          PY
-
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

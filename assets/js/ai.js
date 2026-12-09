@@ -137,38 +137,47 @@
 
   const SKIP = [400, 401, 403, 404, 405, 501, 502, 503, 504];
 
-  /* قراءة رابط فعليًا عبر أداة urlContext في Gemini */
-  async function askUrl(history, ctrl, modelName) {
+  /* قراءة رابط فعليًا: عبر أداة urlContext في Gemini مباشرة أو عبر الوسيط */
+  async function askUrl(history, ctrl, modelName, endpoint) {
+    const isProxy = !!endpoint && !/generativelanguage\.googleapis\.com/.test(endpoint);
     const uctrl = new AbortController();
     const utimer = setTimeout(() => uctrl.abort(), 20000);
     const onAbort = () => uctrl.abort();
     ctrl.signal.addEventListener("abort", onAbort);
 
     try {
-      const contents = history
-        .filter((m) => m.role !== "system" && typeof m.content === "string")
-        .map((m) => ({
-          role: m.role === "user" ? "user" : "model",
-          parts: [{ text: m.content }],
-        }));
+      let target;
+      let init;
 
-      const body = { contents, tools: [{ urlContext: {} }] };
-      if (C.system) body.systemInstruction = { parts: [{ text: C.system }] };
+      if (isProxy) {
+        target = endpoint;
+        init = {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history, url: lastUrl(history) }),
+        };
+      } else {
+        const contents = history
+          .filter((m) => m.role !== "system" && typeof m.content === "string")
+          .map((m) => ({
+            role: m.role === "user" ? "user" : "model",
+            parts: [{ text: m.content }],
+          }));
 
-      const url =
-        "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(modelName || C.model || "gemini-3.6-flash") +
-        ":generateContent?key=" +
-        encodeURIComponent(C.key);
+        const body = { contents, tools: [{ urlContext: {} }] };
+        if (C.system) body.systemInstruction = { parts: [{ text: C.system }] };
+
+        target =
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(modelName || C.model || "gemini-3.6-flash") +
+          ":generateContent?key=" +
+          encodeURIComponent(C.key);
+        init = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+      }
 
       let res;
       try {
-        res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: uctrl.signal,
-          body: JSON.stringify(body),
-        });
+        res = await fetch(target, { ...init, signal: uctrl.signal });
       } catch (netErr) {
         if (netErr.name === "AbortError") {
           const err = new Error("url-timeout");
@@ -195,8 +204,9 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
 
       const data = await res.json();
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const text = parts.map((p) => p.text || "").join("").trim();
+      const text = isProxy
+        ? String(data?.choices?.[0]?.message?.content || "").trim()
+        : (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
       if (!text) throw new Error("empty");
       return text;
     } finally {
@@ -207,22 +217,23 @@
 
   async function ask(history, endpoint, modelName) {
     const direct = /generativelanguage\.googleapis\.com/.test(endpoint) && C.key;
+    const isProxy = !!C.proxy && endpoint === C.proxy;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), direct ? 30000 : 20000);
+    const timer = setTimeout(() => ctrl.abort(), direct ? 30000 : isProxy ? 30000 : 20000);
 
     try {
       const hasImage = history.some((m) => Array.isArray(m.content));
-      // المصادر البديلة لا تدعم الصور → تجاوزها عند وجود صورة
-      if (hasImage && !direct) {
+      // المصادر البديلة لا تدعم الصور → تجاوزها عند وجود صورة (الوسيط يدعمها)
+      if (hasImage && !direct && !isProxy) {
         const err = new Error("skip image");
         err.skip = true;
         throw err;
       }
 
       // رابط في المحادثة → اقرأ الصفحة فعليًا (Gemini urlContext)
-      if (direct && !hasImage && lastUrl(history)) {
+      if ((direct || isProxy) && !hasImage && lastUrl(history)) {
         try {
-          return await askUrl(history, ctrl, modelName);
+          return await askUrl(history, ctrl, modelName, endpoint);
         } catch (e) {
           // فشل الجلب أو انتهت المدة → أجب نصيًا بصراحة بدل التعليق
           if (!(e.timeout || e.skip)) throw e;
@@ -239,7 +250,7 @@
           headers,
           signal: ctrl.signal,
           body: JSON.stringify({
-            model: direct ? modelName || C.model || "gemini-3.6-flash" : "openai",
+            model: direct || isProxy ? modelName || C.model || "gemini-flash-lite-latest" : "openai",
             messages: history,
           }),
         });
