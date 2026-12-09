@@ -137,38 +137,6 @@ window.SITE = {
       url: "",
     },
 
-    {
-      type: "tool",
-      title: "Remotion",
-      desc: "بناء فيديوهات بالكود داخل React — كل حلقاتي منه.",
-      keywords: "ريموشن رياكت فيديو كود",
-      tag: "إنتاج فيديو",
-      url: "https://www.remotion.dev",
-    },
-    {
-      type: "tool",
-      title: "Whisper",
-      desc: "تحويل الصوت إلى نص وتوقيتات دقيقة للترجمة والحركة.",
-      keywords: "ويسبر تفريغ صوت نص",
-      tag: "صوت ونصوص",
-      url: "https://github.com/openai/whisper",
-    },
-    {
-      type: "tool",
-      title: "Cairo — خط عربي",
-      desc: "الخط المعتمد في كل الفيديوهات، أوزان 200 إلى 900.",
-      keywords: "خط كايرو قاهرة عربي",
-      tag: "تصميم",
-      url: "https://fonts.google.com/specimen/Cairo",
-    },
-    {
-      type: "tool",
-      title: "FFmpeg",
-      desc: "دمج الصوت، القص، والضغط بدون فقدان جودة.",
-      keywords: "اف ام بيج دمج صوت",
-      tag: "معالجة وسائط",
-      url: "https://ffmpeg.org",
-    },
 
     {
       type: "model",
