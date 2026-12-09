@@ -10,9 +10,11 @@
   const wanted = new URLSearchParams(location.search).get("cat");
   const section = SECTIONS[wanted];
   const source = section && Array.isArray(S[section.key]) ? S[section.key] : S.items;
-  /* لا تُعرض إلا العناصر التي لها رابط/ملف فعلي */
+  /* تُعرض العناصر التي لها رابط/ملف فعلي، والمهارات تُعرض بوصفها حتى بلا ملف */
   const items = (source || []).filter(
-    (it) => typeof it.url === "string" && it.url.trim().length > 0
+    (it) =>
+      (typeof it.url === "string" && it.url.trim().length > 0) ||
+      it.type === "skill"
   );
   const profile = S.profile || {};
 
@@ -115,7 +117,9 @@
              فتح
              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
            </a>`)
-      : `<span class="pending">بانتظار الرابط</span>`;
+      : it.type === "skill"
+        ? ""
+        : `<span class="pending">بانتظار الرابط</span>`;
 
     el.innerHTML = `
       <div class="card-top">
@@ -128,9 +132,9 @@
       <p class="desc"></p>
       <div class="card-foot">
         ${action}
-        <button class="copy" type="button" aria-label="نسخ الرابط" ${hasUrl ? "" : "disabled style=opacity:.35"}>
+        ${hasUrl ? `<button class="copy" type="button" aria-label="نسخ الرابط">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15"/></svg>
-        </button>
+        </button>` : ""}
       </div>`;
 
     el.querySelector("h3").textContent = it.title || "";
