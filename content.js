@@ -134,6 +134,15 @@ window.SITE = {
       url: "assets/files/image-review.skill.md",
       download: true,
     },
+    {
+      type: "skill",
+      title: "مهارة الرد المختصر — Terse",
+      desc: "تعليمات لردود قصيرة وتوكن أقل: نقاط بدل الفقرات، بلا مقدمات، حد 100 كلمة. التثبيت: نزّل الملف ← انسخ النص ← الصقه في تعليمات النموذج أو ضعه في .opencode/skills/terse/SKILL.md ← أضف في AGENTS.md: طبّق مهارة terse.",
+      keywords: "مهارة skill اختصار terse تقليل توكن ردود قصيرة chatgpt claude gemini opencode",
+      tag: "مهارة",
+      url: "assets/files/terse.skill.md",
+      download: true,
+    },
   ],
 
   /* ===== مسودات غير منشورة (بلا ملف/رابط) — لا تظهر في الموقع ===== */
