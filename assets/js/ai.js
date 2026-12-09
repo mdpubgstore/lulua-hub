@@ -8,7 +8,6 @@
   /* عبارة الدعم الفني — تُضاف حرفيًا كما هي عند الحاجة */
   const SUPPORT_LINE =
     "ويمكنك التواصل مع الدعم الفني عبر: واتساب https://api.whatsapp.com/send/?phone=966508881266 — تلجرام https://t.me/mdpubg90";
-  const SUPPORT_ALREADY = /api\.whatsapp\.com\/send|t\.me\/mdpubg90|التواصل مع الدعم الفني/i;
   const NEED_CONTACT = /(تواصل|أتواصل|اتواصل|رقم|واتس|واتساب|وتساب|تلجرام|تليجرام|دعم فني|\bsupport\b|\bcontact\b|whatsapp|telegram)/i;
   const HUMAN_ONLY = /(خارج ما أستطيع|لا أستطيع (التحقق|تأكيد|المساعدة في ذلك)|غير متوفر|لا تتوفر|لا أعرف|لست متأكد|أرسل تفاصيل أوضح|راجع سياسة|حسب سياسة|يتطلب (تدخل|مراجعة)|لا يمكنني الوصول)/i;
 
@@ -26,19 +25,37 @@
   /* ضمان وجود عبارة الدعم في الحالات التي تتطلبها تعليمات المساعد */
   function addSupport(reply, messages) {
     const text = (reply || "").trim();
-    if (!text || SUPPORT_ALREADY.test(text)) return text;
+    if (!text) return text;
+    const hasLinks = /api\.whatsapp\.com\/send|t\.me\/mdpubg90/.test(text);
+    /* نسخة مترجمة أو معدّلة من العبارة → تُستبدل بالنص الحرفي المعتمد */
+    if (hasLinks && !text.includes(SUPPORT_LINE)) {
+      const rest = text
+        .split("\n")
+        .filter((l) => !/api\.whatsapp\.com\/send|t\.me\/mdpubg90/i.test(l))
+        .join("\n")
+        .trim();
+      return (rest ? rest + "\n\n" : "") + SUPPORT_LINE;
+    }
+    if (hasLinks) return text;
     const q = lastUserText(messages);
     const needed = NEED_CONTACT.test(q) || HUMAN_ONLY.test(text);
     return needed ? text + "\n\n" + SUPPORT_LINE : text;
   }
 
   function buildHistory(messages) {
+    const list = (messages || [])
+      .filter((m) => m && (m.text || m.image) && !m.err)
+      .slice(-MAX_TURNS);
+    const last = list[list.length - 1];
+    const q = last && typeof last.text === "string" ? last.text : "";
+    /* تذكير لغوي حاسم في آخر التعليمات: النماذج الصغيرة تتجاهل القاعدة البعيدة */
+    const latin = /[A-Za-z]/.test(q) && !/[\u0600-\u06FF]/.test(q);
+    const hint = latin
+      ? "\n\nتنبيه أخير: لغة سؤال العميل إنجليزية؛ اكتب الرد كاملًا بالإنجليزية."
+      : "\n\nتنبيه أخير: اكتب الرد بلغة سؤال العميل نفسها.";
     return [
-      { role: "system", content: C.system || "" },
-      ...(messages || [])
-        .filter((m) => m && (m.text || m.image) && !m.err)
-        .slice(-MAX_TURNS)
-        .map((m) => {
+      { role: "system", content: (C.system || "") + hint },
+      ...list.map((m) => {
           const role = m.role === "user" ? "user" : "assistant";
           // الصور تُرسل فقط إلى Gemini (يدعمها)، وبصيغة OpenAI المتوافقة
           if (m.image && role === "user") {
