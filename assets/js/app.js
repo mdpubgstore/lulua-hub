@@ -92,15 +92,10 @@
 
     const hasUrl = typeof it.url === "string" && it.url.trim().length > 0;
     const action = hasUrl
-      ? (it.download
-        ? `<a class="open" href="${escapeAttr(it.url)}" download>
-             تنزيل
-             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M5 19h14"/></svg>
-           </a>`
-        : `<a class="open" href="${escapeAttr(it.url)}" target="_blank" rel="noopener noreferrer">
-             فتح
-             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-           </a>`)
+      ? `<a class="open" href="${escapeAttr(it.url)}" target="_blank" rel="noopener noreferrer">
+           فتح
+           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+         </a>`
       : `<span class="pending">بانتظار الرابط</span>`;
 
     el.innerHTML = `
