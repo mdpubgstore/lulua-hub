@@ -20,6 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Stamp version
+        run: |
+          SHA="${GITHUB_SHA::7}"
+          printf '{"v":"%s"}\n' "$SHA" > version.json
+          for f in index.html chat.html resources.html; do
+            sed -i "s/__V__/$SHA/g" "$f"
+          done
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -6,9 +6,10 @@
 <title>الدردشة الفورية — AI- @L-ai-dsh</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://lulua-chat.vercel.app https://generativelanguage.googleapis.com https://text.pollinations.ai; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="app-version" content="__V__" />
 <meta name="theme-color" content="#fcf4db" />
 <link rel="icon" href="assets/img/logo.png" />
-<link rel="stylesheet" href="assets/css/chat.css?v=20261209g" />
+<link rel="stylesheet" href="assets/css/chat.css?v=__V__" />
 </head>
 <body>
 
@@ -55,9 +56,35 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/js/kb.js?v=20261209g"></script>
-<script src="content.js?v=20261209g"></script>
-<script src="assets/js/ai.js?v=20261209g"></script>
-<script src="assets/js/chat.js?v=20261209g"></script>
+<script src="assets/js/kb.js?v=__V__"></script>
+<script src="content.js?v=__V__"></script>
+<script src="assets/js/ai.js?v=__V__"></script>
+<script src="assets/js/chat.js?v=__V__"></script>
+<script>
+/* تحديث تلقائي: يقارن إصدار الصفحة مع version.json ويعيد التحميل عند نشر جديد */
+(() => {
+  const meta = document.querySelector('meta[name="app-version"]');
+  const v = meta && meta.content;
+  if (!v || v.indexOf("__V__") !== -1) return;
+  let busy = false;
+  async function check() {
+    if (busy || !navigator.onLine) return;
+    busy = true;
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (j && j.v && j.v !== v) {
+        const u = new URL(location.href);
+        u.searchParams.set("v", j.v);
+        location.replace(u.toString());
+      }
+    } catch (e) {} finally { busy = false; }
+  }
+  setInterval(check, 45000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  check();
+})();
+</script>
 </body>
 </html>
