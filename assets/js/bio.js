@@ -105,7 +105,7 @@
     if (!url) return null;
     const m = /[?&]cat=([a-z]+)/.exec(url);
     if (m) return liveItems.filter((it) => it.type === m[1]).length;
-    if (/resources\.html$/.test(url)) return liveItems.length;
+    if (/resources\.html$/.test(url)) return liveItems.filter((it) => it.type === "file").length;
     return null;
   };
 

@@ -25,7 +25,7 @@ window.PROFILE = {
   ],
 
   grid: [
-    { label: "الملفات", icon: "folder", url: "resources.html" },
+    { label: "الملفات", icon: "folder", url: "resources.html?cat=file" },
     { label: "المهارات", icon: "brain", url: "resources.html?cat=skill" },
     { label: "الطلبات المجانية", icon: "gift", url: "", full: true },
   ],
