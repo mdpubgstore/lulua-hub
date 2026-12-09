@@ -2,7 +2,10 @@
   "use strict";
 
   const S = window.SITE || { items: [], profile: {} };
-  const items = S.items || [];
+  /* لا تُعرض إلا العناصر التي لها رابط/ملف فعلي */
+  const items = (S.items || []).filter(
+    (it) => typeof it.url === "string" && it.url.trim().length > 0
+  );
   const profile = S.profile || {};
 
   const TYPES = {
