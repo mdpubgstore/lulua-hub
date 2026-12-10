@@ -132,6 +132,7 @@
 
   /* ---------- الإرسال ---------- */
   async function send(text) {
+    if (window.OPS) window.OPS.track("chat", "الدردشة الفورية");
     if (busy) return;
     const clean = (text || "").trim();
     const image = pending;

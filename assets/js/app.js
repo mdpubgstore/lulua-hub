@@ -144,6 +144,15 @@
     if (hasUrl) {
       el.querySelector(".copy").addEventListener("click", () => copy(it.url, "تم نسخ الرابط"));
     }
+
+    /* سجل العمليات: تحميل/فتح/نسخ لملف أو مهارة */
+    if (window.OPS && (it.type === "file" || it.type === "skill")) {
+      const hit = () => window.OPS.track("download", it.title || "");
+      const open = el.querySelector(".open");
+      const cp = el.querySelector(".copy");
+      if (open) open.addEventListener("click", hit);
+      if (cp) cp.addEventListener("click", hit);
+    }
     return el;
   }
 

@@ -42,6 +42,7 @@
       <img src="assets/img/logo.png" alt="" width="58" height="58" />
     </div>
     <p class="footer-text"></p>
+    <button class="ops-link" id="ops-open" type="button">سجل العمليات</button>
     <a class="wa" id="wa">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2l-.6.8c-.2.2-.4.3-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.1-.6l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 3.2 1.2 3.2.8 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4ZM12 21.5a9.4 9.4 0 0 1-4.8-1.3L3.5 21l.9-3.5A9.5 9.5 0 1 1 12 21.5Z"/></svg>
       <span>تواصل معنا عبر الواتس اب</span>
@@ -51,6 +52,39 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- سجل العمليات -->
+<div class="ops" id="opsModal" hidden role="dialog" aria-modal="true" aria-label="سجل العمليات">
+  <div class="ops-panel">
+    <header class="ops-top">
+      <h2>سجل العمليات</h2>
+      <button class="ops-x" id="ops-close" type="button" aria-label="إغلاق">✕</button>
+    </header>
+
+    <div class="ops-stats">
+      <div class="ops-stat"><b id="ops-visits">0</b><span>زيارة</span></div>
+      <div class="ops-stat"><b id="ops-uniq">0</b><span>زائر فريد</span></div>
+      <div class="ops-stat"><b id="ops-chat">0</b><span>دردشة</span></div>
+      <div class="ops-stat"><b id="ops-dl">0</b><span>تحميل</span></div>
+    </div>
+
+    <div class="ops-tools">
+      <input id="ops-q" type="search" placeholder="بحث سريع في السجل…" aria-label="بحث" />
+      <button id="ops-refresh" type="button">تحديث</button>
+      <button id="ops-reset" type="button">تصفير</button>
+    </div>
+
+    <div class="ops-filters" id="ops-filters">
+      <button type="button" data-f="all" aria-selected="true">الكل</button>
+      <button type="button" data-f="visit" aria-selected="false">زيارات</button>
+      <button type="button" data-f="chat" aria-selected="false">دردشة</button>
+      <button type="button" data-f="download" aria-selected="false">تحميلات</button>
+    </div>
+
+    <ul class="ops-log" id="ops-log"></ul>
+    <p class="ops-note" id="ops-note"></p>
+  </div>
+</div>
 
 <!-- نافذة الدردشة الفورية -->
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="الدردشة الفورية">
@@ -107,8 +141,11 @@
 <script src="assets/js/kb.js?v=__V__"></script>
 <script src="content.js?v=__V__"></script>
 <script src="assets/js/ai.js?v=__V__"></script>
+<script src="assets/js/ops.js?v=__V__"></script>
 <script src="assets/js/bio.js?v=__V__"></script>
 <script src="assets/js/chat-sheet.js?v=__V__"></script>
+<script src="assets/js/ops-log.js?v=__V__"></script>
+<script>window.OPS && window.OPS.pageview();</script>
 <script>
 /* تحديث تلقائي: يقارن إصدار الصفحة مع version.json ويعيد التحميل عند نشر جديد */
 (() => {
