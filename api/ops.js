@@ -5,6 +5,8 @@
      ALLOWED_ORIGINS (اختياري)
    التخزين: JSON واحد يُقرأ ويُكتب عبر fetch (بلا قاعدة بيانات خارجية معقدة). */
 
+/* رمز التصفير: متغير البيئة OPS_PIN أولًا، وإلا الرمز الافتراضي (على الخادم فقط) */
+const DEFAULT_PIN = "7391";
 const MAX_LOG = 500;
 const MAX_VIDS = 1000;
 /* مخزن احتياطي يُنشأ مرة واحدة عبر jsonblob ثم يُثبَّت هنا */
@@ -141,7 +143,7 @@ module.exports = async function handler(req, res) {
 
   /* تصفير محمي برمز */
   if (body.reset) {
-    const pin = process.env.OPS_PIN || "";
+    const pin = process.env.OPS_PIN || DEFAULT_PIN;
     if (!pin || String(body.pin || "") !== pin)
       return res.status(403).json({ error: "pin" });
     const fresh = EMPTY();
