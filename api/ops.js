@@ -51,39 +51,54 @@ const EMPTY = () => ({
   updated: 0,
 });
 
-function blobUrl() {
+/* طبقة التخزين الدائم:
+   1) Vercel Blob  (BLOB_READ_WRITE_TOKEN)
+   2) Vercel KV / Upstash (KV_REST_API_URL + KV_REST_API_TOKEN)
+   3) مخزن JSON خارجي (DEFAULT_BLOB أو OPS_BLOB) */
+const STORE_KEY = "ops-log.json";
+
+function mode() {
+  if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
+  if (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) return "kv";
   const env = (process.env.OPS_BLOB || "").trim();
-  return env || DEFAULT_BLOB;
+  if (env || DEFAULT_BLOB) return "json";
+  return "";
 }
 
-/* إنشاء مخزن جديد مرة واحدة (يُستخدم عند الإعداد الأولي فقط) */
-async function createStore() {
-  try {
-    const r = await fetch("https://api.jsonblob.com/api/jsonBlob", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(EMPTY()),
-    });
-    if (!r.ok) return null;
-    const loc = r.headers.get("location") || r.headers.get("Location");
-    return loc && /^https:\/\//.test(loc) ? loc : null;
-  } catch (e) {
-    return null;
+function storeTarget() {
+  const m = mode();
+  if (m === "blob") return "https://blob.vercel-storage.com/" + STORE_KEY;
+  if (m === "kv") return (process.env.KV_REST_API_URL || "").replace(/\/$/, "") + "/get/" + STORE_KEY;
+  if (m === "json") return (process.env.OPS_BLOB || "").trim() || DEFAULT_BLOB;
+  return "";
+}
+
+function storeHeaders(method) {
+  const m = mode();
+  if (m === "blob") {
+    return { "Content-Type": "application/json", Authorization: "Bearer " + process.env.BLOB_READ_WRITE_TOKEN };
   }
+  if (m === "kv") {
+    return { Authorization: "Bearer " + process.env.KV_REST_API_TOKEN, "Content-Type": "application/json" };
+  }
+  return { "Content-Type": "application/json" };
 }
 
 async function readStore() {
-  const url = blobUrl();
-  if (!url) return { store: EMPTY(), ready: false };
+  const m = mode();
+  if (!m) return { store: EMPTY(), ready: false };
   try {
-    const r = await fetch(url, { cache: "no-store" });
+    const r = await fetch(storeTarget(), { headers: storeHeaders("GET"), cache: "no-store" });
+    if (r.status === 404) return { store: EMPTY(), ready: true };
     if (!r.ok) return { store: EMPTY(), ready: false };
-    const j = await r.json();
-    const s = Object.assign(EMPTY(), j || {});
-    s.visits = Object.assign({ total: 0, unique: 0 }, j && j.visits);
-    s.byItem = (j && j.byItem) || {};
-    s.log = Array.isArray(j && j.log) ? j.log : [];
-    s.vids = Array.isArray(j && j.vids) ? j.vids : [];
+    let j = await r.json();
+    if (typeof j === "string") j = JSON.parse(j);
+    if (!j || typeof j !== "object") j = {};
+    const s = Object.assign(EMPTY(), j);
+    s.visits = Object.assign({ total: 0, unique: 0 }, j.visits);
+    s.byItem = j.byItem || {};
+    s.log = Array.isArray(j.log) ? j.log : [];
+    s.vids = Array.isArray(j.vids) ? j.vids : [];
     return { store: s, ready: true };
   } catch (e) {
     return { store: EMPTY(), ready: false };
@@ -91,13 +106,19 @@ async function readStore() {
 }
 
 async function writeStore(store) {
-  const url = blobUrl();
-  if (!url) return false;
+  const m = mode();
+  if (!m) return false;
   store.updated = Date.now();
   try {
+    let url = storeTarget();
+    let method = "PUT";
+    if (m === "kv") {
+      url = (process.env.KV_REST_API_URL || "").replace(/\/$/, "") + "/set/" + STORE_KEY;
+      method = "POST";
+    }
     const r = await fetch(url, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      method: method,
+      headers: storeHeaders(method),
       body: JSON.stringify(store),
     });
     return r.ok;
@@ -133,12 +154,7 @@ module.exports = async function handler(req, res) {
 
   const { store, ready } = await readStore();
   if (!ready) {
-    if (body.create) {
-      const url = await createStore();
-      if (url) return res.status(200).json({ ok: true, blob: url });
-      return res.status(502).json({ error: "create" });
-    }
-    return res.status(503).json({ error: "store" });
+    return res.status(503).json({ error: "store", mode: mode() || "none" });
   }
 
   /* تصفير محمي برمز */
