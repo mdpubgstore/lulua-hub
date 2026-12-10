@@ -58,8 +58,8 @@ const EMPTY = () => ({
 const STORE_KEY = "ops-log.json";
 
 function mode() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
   if (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) return "kv";
+  if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
   const env = (process.env.OPS_BLOB || "").trim();
   if (env || DEFAULT_BLOB) return "json";
   return "";
