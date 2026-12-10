@@ -1,6 +1,7 @@
 @font-face {
   font-family: "Cairo";
-  src: url("../fonts/Cairo-Variable.ttf") format("truetype-variations"),
+  src: url("../fonts/Cairo-Variable.woff2") format("woff2"),
+       url("../fonts/Cairo-Variable.ttf") format("truetype-variations"),
        url("../fonts/Cairo-Variable.ttf") format("truetype");
   font-weight: 200 900;
   font-style: normal;

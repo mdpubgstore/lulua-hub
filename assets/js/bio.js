@@ -88,6 +88,7 @@
 
   /* ---------- الأزرار الرئيسية ---------- */
   const main = $("#main");
+  main.innerHTML = "";
   visible(P.main).forEach((b) => {
     const isPrimary = b.style !== "outline";
     const el = node("a", `btn ${isPrimary ? "btn-primary" : "btn-outline"}`);
@@ -115,6 +116,7 @@
   };
 
   const grid = $("#grid");
+  grid.innerHTML = "";
   visible(P.grid).forEach((b) => {
     const n = sectionCount(b.url);
     const badge = n ? `<span class="count" aria-label="${n} عنصر">${n}</span>` : "";
