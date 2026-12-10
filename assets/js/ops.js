@@ -32,7 +32,12 @@
     store.set(LS.queue, q.slice(-50));
   }
 
+  function optedOut() {
+    try { return localStorage.getItem("ops_off") === "1"; } catch (e) { return false; }
+  }
+
   function flush() {
+    if (optedOut()) return;
     const q = store.get(LS.queue, []);
     if (!q.length) return;
     const event = q[0];
@@ -62,11 +67,13 @@
   }
 
   function track(type, item) {
+    if (optedOut()) return;
     queue({ type: type, item: item || "", vid: vid(), t: Date.now() });
     flush();
   }
 
   function pageview() {
+    if (optedOut()) return;
     const last = store.get(LS.lastVisit, 0);
     if (Date.now() - last < VISIT_GAP) { flush(); return; }
     store.set(LS.lastVisit, Date.now());

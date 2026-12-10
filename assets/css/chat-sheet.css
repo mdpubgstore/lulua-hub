@@ -113,7 +113,7 @@ html.sheet-open, body.sheet-open { overflow: hidden; }
 }
 .sheet-status.busy i {
   background: var(--salmon);
-  box-shadow: 0 0 0 3px rgba(232, 109, 81, .18);
+  box-shadow: 0 0 0 3px rgba(184, 67, 44, .18);
 }
 
 /* ===== الرسائل ===== */
@@ -167,7 +167,7 @@ html.sheet-open, body.sheet-open { overflow: hidden; }
 }
 .sheet-feed .msg.user .bubble {
   color: var(--white);
-  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  background: linear-gradient(160deg, #c44b32, var(--salmon));
   border-color: transparent;
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 5px;
@@ -277,11 +277,11 @@ html.sheet-open, body.sheet-open { overflow: hidden; }
   display: grid;
   place-items: center;
   color: var(--white);
-  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  background: linear-gradient(160deg, #c44b32, var(--salmon));
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 8px 18px -10px rgba(232, 109, 81, .95);
+  box-shadow: 0 8px 18px -10px rgba(184, 67, 44, .95);
   transition: transform .2s, opacity .2s;
 }
 .sheet-send:hover { transform: translateY(-2px); }

@@ -7,6 +7,7 @@
 /* الهوية والأزرار في صفحة الباركود (index.html) */
 window.PROFILE = {
   brand: "AI- @L-ai-dsh",
+  title: "AI- @L-ai-dsh — شروحات وأدوات الذكاء الاصطناعي",
   tagline: "شروحات وأدوات الذكاء الاصطناعي",
   bio: "أهلًا بك 👋 كل ما أستخدمه في الفيديوهات وأشاركه معك — ملفات، أدوات، إضافات نماذج وروابط — في مكان واحد.",
   logo: "assets/img/logo.png",
@@ -14,26 +15,21 @@ window.PROFILE = {
   socials: [
     { label: "واتساب", icon: "whatsapp", url: "https://api.whatsapp.com/send/?phone=966508881266&text&app_absent=0" },
     { label: "تلجرام", icon: "telegram", url: "https://t.me/mdpubg90" },
-    { label: "تيك توك", icon: "tiktok", url: "" },
-    { label: "إنستغرام", icon: "instagram", url: "" },
-    { label: "يوتيوب", icon: "youtube", url: "" },
   ],
 
   main: [
     { label: "الدردشة الفورية", icon: "chat", url: "chat.html", live: true, style: "primary" },
-    { label: "احجز استشارتك الفورية", icon: "calendar", url: "", style: "outline" },
   ],
 
   grid: [
     { label: "الملفات", icon: "folder", url: "resources.html?cat=file" },
     { label: "المهارات", icon: "brain", url: "resources.html?cat=skill" },
-    { label: "الطلبات المجانية", icon: "gift", url: "", full: true },
   ],
 
   footer: {
     text: "يسعدنا خدمتك فيما يرضي الله",
     whatsapp: "https://api.whatsapp.com/send/?phone=966508881266&text&app_absent=0",
-    whatsappLabel: "تواصل معنا عبر الواتس اب",
+    whatsappLabel: "تواصل معنا عبر الواتساب",
   },
 };
 
@@ -127,7 +123,7 @@ window.SITE = {
       desc: "تطبيق عربي لتعلّم الإنجليزية خطوة بخطوة: 1,000 كلمة في 50 درسًا عبر مستويين ويعمل بدون إنترنت. المزايا: صوت واضح لكل كلمة، استماع 3 مرات لتثبيت الحفظ، تدريب نطق (3 ثوانٍ)، اختبارات ومحادثة ذكية ضمن المنهج، بدون إعلانات أو مشتريات، مع قفل وتقارير لولي الأمر. الدخول وكلمة المرور: 1234 — ثبّت وابدأ مباشرة.",
       keywords: "تطبيق انجليزي كلمات دروس offline kids english apk تعليم لغة",
       tag: "تطبيق APK",
-      url: "assets/files/english-kids-1.0.apk",
+      url: "https://github.com/mdpubgstore/lulua-hub/releases/download/apps-v1/english-kids-1.0.apk",
       download: true,
     },
     {
@@ -136,7 +132,7 @@ window.SITE = {
       desc: "سجّل الدخل والمصروف والوقود وتابع صافي الربح اليومي فورًا، دون إنترنت أو حساب سحابي. المزايا: تسجيل في أقل من 10 ثوانٍ، تتبّع الوقود وحساب تكلفة الكيلومتر تلقائيًا، عرض النقد والبطاقة وإقفال اليوم ومشاركته، سجل وبحث ونسخ احتياطي بملف واحد، وتقارير مصروفات واضحة بخصوصية كاملة. التثبيت: ثبّت التطبيق وابدأ مباشرة.",
       keywords: "مصاريف دفتر يوم خرج ربح وقود قيود offline expenses apk",
       tag: "تطبيق APK",
-      url: "assets/files/almasareef-1.1.0.apk",
+      url: "https://github.com/mdpubgstore/lulua-hub/releases/download/apps-v1/almasareef-1.1.0.apk",
       download: true,
     },
   ],

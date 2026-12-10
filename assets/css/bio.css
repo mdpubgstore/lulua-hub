@@ -12,11 +12,11 @@
   --cream: #fcf4db;
   --cream-2: #fffaea;
   --navy: #0b2149;
-  --salmon: #e86d51;
-  --salmon-dark: #d15b41;
+  --salmon: #b8432c;
+  --salmon-dark: #9c3a25;
   --white: #fff;
   --line: rgba(11, 33, 73, .10);
-  --muted: rgba(11, 33, 73, .62);
+  --muted: rgba(11, 33, 73, .78);
   --shadow: 0 18px 50px -20px rgba(11, 33, 73, .28);
 }
 
@@ -71,7 +71,7 @@ body {
   padding: 3px;
   border-radius: 50%;
   background: var(--navy);
-  box-shadow: 0 10px 26px -10px rgba(232, 109, 81, .8);
+  box-shadow: 0 10px 26px -10px rgba(184, 67, 44, .8);
   animation: float 6s ease-in-out infinite;
 }
 .logo img {
@@ -166,8 +166,8 @@ body {
 
 .btn-primary {
   color: var(--white);
-  background: linear-gradient(160deg, #f0805f, var(--salmon));
-  box-shadow: 0 10px 22px -10px rgba(232, 109, 81, .9);
+  background: linear-gradient(160deg, #c44b32, var(--salmon));
+  box-shadow: 0 10px 22px -10px rgba(184, 67, 44, .9);
 }
 .btn-primary:hover {
   background: linear-gradient(160deg, var(--salmon), var(--salmon-dark));
@@ -251,7 +251,7 @@ body {
 .grid-btn:hover {
   border-color: var(--salmon);
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -14px rgba(232, 109, 81, .9);
+  box-shadow: 0 10px 20px -14px rgba(184, 67, 44, .9);
 }
 .grid-btn.full { grid-column: span 2; }
 
@@ -267,7 +267,7 @@ body {
   font-weight: 800;
   line-height: 1;
   color: var(--navy);
-  background: rgba(232, 109, 81, .16);
+  background: rgba(184, 67, 44, .16);
   border-radius: 999px;
 }
 
@@ -313,15 +313,15 @@ body {
   font-weight: 800;
   color: #fff;
   text-decoration: none;
-  background: #25d366;
+  background: #0f7a3f;
   border: 0;
   border-radius: 15px;
-  box-shadow: 0 10px 22px -12px rgba(37, 211, 102, .9);
+  box-shadow: 0 10px 22px -12px rgba(15, 122, 63, .9);
   cursor: pointer;
   transition: transform .2s, background .2s;
 }
 .wa svg { width: 21px; height: 21px; }
-.wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+.wa:hover { background: #0b6b36; transform: translateY(-2px); }
 
 /* ===== تنبيه ===== */
 .toast {

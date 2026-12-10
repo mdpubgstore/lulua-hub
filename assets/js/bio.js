@@ -2,6 +2,9 @@
   "use strict";
 
   const P = window.PROFILE || {};
+  /* لا يُعرض أي عنصر بلا رابط فعلي */
+  const visible = (list) =>
+    (list || []).filter((x) => typeof x.url === "string" && x.url.trim() !== "");
   const $ = (s) => document.querySelector(s);
 
   /* ---------- الأيقونات ---------- */
@@ -36,7 +39,8 @@
   }
 
   /* ---------- الهوية ---------- */
-  document.title = P.brand ? `${P.brand}` : document.title;
+  document.title =
+    P.title || [P.brand, P.tagline].filter(Boolean).join(" — ") || document.title;
   $(".brand").textContent = P.brand || "";
   $(".tagline").textContent = P.tagline || "";
   $(".bio").textContent = P.bio || "";
@@ -74,7 +78,7 @@
 
   /* ---------- التواصل ---------- */
   const socials = $("#socials");
-  (P.socials || []).forEach((s) => {
+  visible(P.socials).forEach((s) => {
     const el = node("a", "soc", icon(s.icon || "globe", 18));
     el.setAttribute("aria-label", s.label || "");
     el.title = s.label || "";
@@ -84,7 +88,7 @@
 
   /* ---------- الأزرار الرئيسية ---------- */
   const main = $("#main");
-  (P.main || []).forEach((b) => {
+  visible(P.main).forEach((b) => {
     const isPrimary = b.style !== "outline";
     const el = node("a", `btn ${isPrimary ? "btn-primary" : "btn-outline"}`);
     el.innerHTML =
@@ -111,7 +115,7 @@
   };
 
   const grid = $("#grid");
-  (P.grid || []).forEach((b) => {
+  visible(P.grid).forEach((b) => {
     const n = sectionCount(b.url);
     const badge = n ? `<span class="count" aria-label="${n} عنصر">${n}</span>` : "";
     const el = node("a", "grid-btn" + (b.full ? " full" : ""), `<span>${b.label}</span>` + badge + icon(b.icon, 19));

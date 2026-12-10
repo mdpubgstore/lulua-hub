@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdpubgstore.github.io/lulua-hub/sitemap.xml

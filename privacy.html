@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سياسة الخصوصية — AI- @L-ai-dsh</title>
+<meta name="description" content="ما الذي يُسجَّل عند زيارة الموقع، ولماذا، وكم يُحتفظ به، وكيف توقف التسجيل." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://lulua-chat.vercel.app https://generativelanguage.googleapis.com https://text.pollinations.ai; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta name="theme-color" content="#fcf4db" />
+<link rel="canonical" href="https://mdpubgstore.github.io/lulua-hub/privacy.html" />
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="assets/css/bio.css" />
+<style>
+  .policy { display: flex; flex-direction: column; gap: 14px; text-align: right; }
+  .policy h1 { font-size: 20px; font-weight: 800; color: var(--navy); }
+  .policy h2 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-top: 6px; }
+  .policy p, .policy li { font-size: 14px; line-height: 1.9; color: var(--muted); font-weight: 600; }
+  .policy ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .policy .btn { margin-top: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="policy">
+    <h1>سياسة الخصوصية</h1>
+
+    <p>نحترم خصوصيتك. هذه الصفحة تشرح بالضبط ما يُرسَل عند زيارتك لهذا الموقع، ولماذا، وكم يُحتفظ به، وكيف توقفه.</p>
+
+    <h2>1) ما الذي يُسجَّل؟</h2>
+    <ul>
+      <li>معرّف زائر عشوائي يُولَّد داخل متصفحك (لا اسمك ولا بريدك ولا هاتفك).</li>
+      <li>نوع العملية: زيارة، أو إرسال رسالة في الدردشة الفورية، أو تحميل/فتح/نسخ ملف أو مهارة.</li>
+      <li>عنصر العملية إن وُجد (اسم الملف أو المهارة) ووقت حدوثها.</li>
+      <li>عنوان الصفحة التي فُتحت.</li>
+    </ul>
+    <p>لا نُرسل أي بيانات شخصية، ولا نصوص محادثاتك، ولا ملفاتك، ولا كلمة المرور الخاصة بك.</p>
+
+    <h2>2) الغرض</h2>
+    <p>أرقام إجمالية لفهم عدد الزوار والتفاعل مع المحتوى، وتحسين ترتيب الملفات والمهارات. لا نستخدمها للإعلان ولا لبيعها ولا لمشاركتها مع طرف ثالث.</p>
+
+    <h2>3) مدة الاحتفاظ</h2>
+    <p>تُحفظ الأرقام والسجل على خادم الاستضافة بشكل مركّز، ويمكن مسحها كاملةً في أي وقت من لوحة التحكم الداخلية.</p>
+
+    <h2>4) طريقة الاعتراض (إيقاف التسجيل)</h2>
+    <p>اضغط الزر أدناه لإيقاف إرسال أي بيانات من متصفحك، ثم امسح بيانات الموقع إن رغبت. يمكنك إعادة التفعيل بحذف هذا الاختيار من إعدادات المتصفح.</p>
+    <button class="btn btn-primary" id="ops-off" type="button">إيقاف التسجيل من متصفحي</button>
+    <p id="ops-off-state" class="bio"></p>
+
+    <h2>5) التواصل</h2>
+    <p>لأي استفسار حول الخصوصية: واتساب https://api.whatsapp.com/send/?phone=966508881266 — تلجرام https://t.me/mdpubg90</p>
+
+    <a class="btn btn-outline" href="index.html">العودة إلى الرئيسية</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  var KEY = "ops_off";
+  var btn = document.getElementById("ops-off");
+  var state = document.getElementById("ops-off-state");
+  function render() {
+    var off = null;
+    try { off = localStorage.getItem(KEY); } catch (e) {}
+    state.textContent = off === "1"
+      ? "التسجيل موقوف حاليًا من هذا المتصفح."
+      : "التسجيل مفعّل حاليًا من هذا المتصفح.";
+    btn.textContent = off === "1" ? "إعادة تفعيل التسجيل" : "إيقاف التسجيل من متصفحي";
+  }
+  btn.addEventListener("click", function () {
+    var off = null;
+    try { off = localStorage.getItem(KEY); } catch (e) {}
+    try {
+      if (off === "1") {
+        localStorage.removeItem(KEY);
+      } else {
+        localStorage.setItem(KEY, "1");
+        localStorage.removeItem("ops_queue");
+        localStorage.removeItem("ops_vid");
+        localStorage.removeItem("ops_last_visit");
+      }
+    } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

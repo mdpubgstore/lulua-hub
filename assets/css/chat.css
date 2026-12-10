@@ -11,10 +11,10 @@
   --cream: #fcf4db;
   --cream-2: #fffaea;
   --navy: #0b2149;
-  --salmon: #e86d51;
+  --salmon: #b8432c;
   --white: #fff;
   --line: rgba(11, 33, 73, .10);
-  --muted: rgba(11, 33, 73, .6);
+  --muted: rgba(11, 33, 73, .78);
   --bubble: #ffffff;
 }
 
@@ -99,7 +99,7 @@ body {
   background: #22c55e;
   box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
 }
-.status.busy i { background: var(--salmon); box-shadow: 0 0 0 3px rgba(232, 109, 81, .18); }
+.status.busy i { background: var(--salmon); box-shadow: 0 0 0 3px rgba(184, 67, 44, .18); }
 
 /* ===== المحادثة ===== */
 .feed {
@@ -149,7 +149,7 @@ body {
 }
 .msg.user .bubble {
   color: #fff;
-  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  background: linear-gradient(160deg, #c44b32, var(--salmon));
   border-color: transparent;
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 5px;
@@ -255,11 +255,11 @@ body {
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(160deg, #f0805f, var(--salmon));
+  background: linear-gradient(160deg, #c44b32, var(--salmon));
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 8px 18px -10px rgba(232, 109, 81, .95);
+  box-shadow: 0 8px 18px -10px rgba(184, 67, 44, .95);
   transition: .2s;
 }
 #send:hover { transform: translateY(-2px); }

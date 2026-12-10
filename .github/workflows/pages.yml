@@ -24,9 +24,7 @@ jobs:
         run: |
           SHA="${GITHUB_SHA::7}"
           printf '{"v":"%s"}\n' "$SHA" > version.json
-          for f in index.html chat.html resources.html; do
-            sed -i "s/__V__/$SHA/g" "$f"
-          done
+          find . -maxdepth 1 -name '*.html' -print0 | xargs -0 sed -i "s/__V__/$SHA/g"
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
