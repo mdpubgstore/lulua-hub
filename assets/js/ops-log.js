@@ -56,10 +56,16 @@
     render();
   }
 
-  async function load() {
+  async function load(pin) {
     $("ops-log").innerHTML = `<li class="ops-empty">جارِ التحميل…</li>`;
     try {
-      const j = await window.OPS.load();
+      const j = await window.OPS.load(pin || askPin());
+      if (j && j.unauthorized) {
+        try { sessionStorage.removeItem("ops_pin"); } catch (e) {}
+        close();
+        alert("رمز غير صحيح.");
+        return;
+      }
       if (!j || !j.ready) {
         $("ops-log").innerHTML = `<li class="ops-empty">السجل غير مهيّأ بعد على الخادم.</li>`;
         return;
@@ -70,10 +76,22 @@
     }
   }
 
+  function askPin() {
+    let p = "";
+    try { p = sessionStorage.getItem("ops_pin") || ""; } catch (e) {}
+    if (p) return p;
+    p = prompt("رمز دخول سجل العمليات:");
+    if (p === null) return "";
+    try { sessionStorage.setItem("ops_pin", p); } catch (e) {}
+    return p;
+  }
+
   function open() {
+    const pin = askPin();
+    if (!pin) return;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    load();
+    load(pin);
   }
   function close() {
     modal.hidden = true;
@@ -85,7 +103,7 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 
-  $("ops-refresh").addEventListener("click", load);
+  $("ops-refresh").addEventListener("click", () => load());
   $("ops-q").addEventListener("input", (e) => { query = e.target.value; render(); });
 
   $("ops-filters").addEventListener("click", (e) => {

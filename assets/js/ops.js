@@ -78,8 +78,11 @@
     pageview: pageview,
     endpoint: ENDPOINT,
     /* قراءة السجل للوحة التحكم */
-    load() {
-      return fetch(ENDPOINT, { cache: "no-store" }).then((r) => r.json());
+    load(pin) {
+      return fetch(ENDPOINT, {
+        cache: "no-store",
+        headers: { "X-Ops-Pin": String(pin || "") },
+      }).then((r) => (r.status === 401 ? { unauthorized: true } : r.json()));
     },
     reset(pin) {
       return fetch(ENDPOINT, {

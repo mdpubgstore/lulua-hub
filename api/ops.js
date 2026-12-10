@@ -35,7 +35,7 @@ function cors(req, res) {
   const ok = !origin || allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   res.setHeader("Access-Control-Allow-Origin", ok && origin ? origin : allowed[0]);
   res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Ops-Pin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Cache-Control", "no-store");
   return ok;
@@ -142,8 +142,15 @@ module.exports = async function handler(req, res) {
   const ip = (req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "0")
     .toString().split(",")[0].trim();
 
+  const pin = process.env.OPS_PIN || DEFAULT_PIN;
+
   if (req.method === "GET") {
     if (rateLimited(ip, 60)) return res.status(429).json({ error: "rate" });
+    /* قراءة السجل محمية برمز */
+    const given =
+      (req.headers["x-ops-pin"] || "") + "" ||
+      String((req.query && req.query.pin) || "");
+    if (String(given) !== pin) return res.status(401).json({ error: "pin" });
     const { store, ready } = await readStore();
     return res.status(200).json({ ready: ready, data: store });
   }
@@ -161,7 +168,6 @@ module.exports = async function handler(req, res) {
 
   /* تصفير محمي برمز */
   if (body.reset) {
-    const pin = process.env.OPS_PIN || DEFAULT_PIN;
     if (!pin || String(body.pin || "") !== pin)
       return res.status(403).json({ error: "pin" });
     const fresh = EMPTY();
