@@ -1,21 +1,23 @@
 /* مؤقت: فحص متاجر JSON مجانية من خادم Vercel — يُحذف بعد الاختيار */
+const UUID = "6f1c9a2e-4b7d-4c3a-9e21-77c2b5d8e4a1";
+const UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
 const CANDIDATES = [
-  { n: "jsonblob", create: "https://api.jsonblob.com/api/jsonBlob" },
-  { n: "jsonstorage.io", create: "https://api.jsonstorage.io/v1/json" },
-  { n: "kvdb", create: "https://kvdb.io/opsprobe1" },
-  { n: "jsonstorage.net", create: "https://api.jsonstorage.net/v1/json" },
-  { n: "jsonbox", create: "https://api.jsonbox.io/opsprobe1" },
-  { n: "npoint", create: "https://api.npoint.io/" },
-  { n: "jsonbin", create: "https://api.jsonbin.io/v3/b" },
-  { n: "jsons", create: "https://api.jsons.io/v1/json" },
+  { n: "jsonblob+UA", create: "https://api.jsonblob.com/api/jsonBlob", headers: { "User-Agent": UA, "Accept": "application/json" } },
+  { n: "kvdb-uuid", create: "https://kvdb.io/" + UUID, method: "PUT", headers: { "Content-Type": "application/json" } },
+  { n: "kvstore", create: "https://api.kvstore.io/v1/kv/opsprobe", headers: { "Content-Type": "application/json" } },
+  { n: "jsonstorage.net-plain", create: "https://api.jsonstorage.net/v1/json" },
+  { n: "jsonbin-org", create: "https://api.jsonbin.org/v1/bins" },
+  { n: "jsonblob-www", create: "https://jsonblob.com/api/jsonBlob", headers: { "User-Agent": UA, "Accept": "application/json" } },
+  { n: "npoint-post", create: "https://api.npoint.io/" },
+  { n: "jsonh", create: "https://api.jsonh.io/v1/json" },
 ];
 
 async function tryOne(c) {
   const out = { name: c.n };
   try {
     const r = await fetch(c.create, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: c.method || "POST",
+      headers: Object.assign({ "Content-Type": "application/json" }, c.headers || {}),
       body: JSON.stringify({ probe: 1 }),
     });
     out.status = r.status;
