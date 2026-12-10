@@ -98,7 +98,18 @@
     document.body.style.overflow = "";
   }
 
-  $("ops-open").addEventListener("click", open);
+  /* زر مخفي: 3 نقرات على شعار التذييل خلال ثانية ونصف */
+  const logo = $("foot-logo");
+  if (logo) {
+    let taps = 0;
+    let timer = null;
+    logo.addEventListener("click", () => {
+      taps += 1;
+      clearTimeout(timer);
+      if (taps >= 3) { taps = 0; open(); return; }
+      timer = setTimeout(() => { taps = 0; }, 1500);
+    });
+  }
   $("ops-close").addEventListener("click", close);
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
