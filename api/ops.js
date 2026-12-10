@@ -30,7 +30,7 @@ function origins() {
 function cors(req, res) {
   const origin = req.headers.origin || "";
   const allowed = origins();
-  const ok = !origin || allowed.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  const ok = !origin || allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   res.setHeader("Access-Control-Allow-Origin", ok && origin ? origin : allowed[0]);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");

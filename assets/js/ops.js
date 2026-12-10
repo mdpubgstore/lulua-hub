@@ -44,19 +44,21 @@
     };
     const fail = () => { /* يبقى في الطابور للمحاولة لاحقًا */ };
 
-    try {
-      if (navigator.sendBeacon) {
-        const blob = new Blob([body], { type: "application/json" });
-        if (navigator.sendBeacon(ENDPOINT, blob)) { setTimeout(done, 400); return; }
-      }
-    } catch (e) {}
-
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: body,
       keepalive: true,
-    }).then((r) => (r.ok ? done() : fail())).catch(fail);
+    })
+      .then((r) => (r.ok ? done() : fail()))
+      .catch(() => {
+        /* آخر محاولة: إرسال كبقعة (Beacon) ثم نفترض النجاح فقط عند عدم توفر fetch */
+        try {
+          const blob = new Blob([body], { type: "application/json" });
+          if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, blob)) { setTimeout(done, 500); return; }
+        } catch (e) {}
+        fail();
+      });
   }
 
   function track(type, item) {
