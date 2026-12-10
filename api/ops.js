@@ -91,8 +91,10 @@ async function readStore() {
     const r = await fetch(storeTarget(), { headers: storeHeaders("GET"), cache: "no-store" });
     if (r.status === 404) return { store: EMPTY(), ready: true };
     if (!r.ok) return { store: EMPTY(), ready: false };
-    let j = await r.json();
-    if (typeof j === "string") j = JSON.parse(j);
+    let env = await r.json();
+    /* KV يعيد غلافًا {result: ...} وقد تكون القيمة نصًّا مُرمَّزًا */
+    let j = env && typeof env === "object" && "result" in env ? env.result : env;
+    if (typeof j === "string") { try { j = JSON.parse(j); } catch (e) { j = null; } }
     if (!j || typeof j !== "object") j = {};
     const s = Object.assign(EMPTY(), j);
     s.visits = Object.assign({ total: 0, unique: 0 }, j.visits);
