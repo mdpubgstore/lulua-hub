@@ -135,6 +135,15 @@ window.SITE = {
       url: "https://github.com/mdpubgstore/lulua-hub/releases/download/apps-v1/almasareef-1.1.0.apk",
       download: true,
     },
+    {
+      type: "file",
+      title: "شرح طريقة عمل التايبوجرافي الدلالي",
+      desc: "فكرة هذا الأسلوب أن تتحرك كلمة واحدة فقط في كل جملة بما يطابق معناها الفعلي (مثل الثقل، الخفة، السحب، الصعود، أو التثبيت)، خلال نصف ثانية كحد أقصى وبمنحنى ناعم، مع بقاء باقي الجملة ثابتة وواضحة للقراءة وتجنب التشتيت، وإضافة وقت ثبات قصير بعد كل حركة لراحة عين المشاهد.",
+      keywords: "تايبوجرافي دلالي حركة كلمة نص تايم لاين motion typography",
+      tag: "شرح",
+      url: "assets/files/semantic-typography.md",
+      download: true,
+    },
   ],
 
   /* ===== قسم المهارات — بيانات مستقلة تمامًا ===== */
