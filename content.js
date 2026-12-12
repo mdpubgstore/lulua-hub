@@ -145,6 +145,15 @@ window.SITE = {
       url: "assets/files/semantic-typography.md",
       download: true,
     },
+    {
+      type: "file",
+      title: "تطبيق Pico Dev — ورشة البرمجة بالذكاء الاصطناعي",
+      desc: "تطبيق Pico Dev هو بمثابة «ورشة برمجة متكاملة» تعمل بالذكاء الاصطناعي داخل هاتفك. يمنحك بيئة تشبه الكمبيوتر (لينكس) مع محرر أكواد ومتصفح، وكل ذلك مدمج في تطبيق واحد لتتمكن من بناء المشاريع وتشغيلها مباشرة من هاتفك.",
+      keywords: "pico dev بيكو ديف تطبيق لينكس محرر أكواد ورشة برمجة ai apk",
+      tag: "تطبيق APK",
+      url: "https://github.com/mdpubgstore/lulua-hub/releases/download/picodev-v1.0.0/PicoDev-v1.0.0.apk",
+      download: true,
+    },
   ],
 
   /* ===== قسم المهارات — بيانات مستقلة تمامًا ===== */
