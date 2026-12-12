@@ -15,6 +15,7 @@ window.PROFILE = {
   socials: [
     { label: "واتساب", icon: "whatsapp", url: "https://api.whatsapp.com/send/?phone=966508881266&text&app_absent=0" },
     { label: "تلجرام", icon: "telegram", url: "https://t.me/mdpubg90" },
+    { label: "تيك توك", icon: "tiktok", url: "https://www.tiktok.com/@l_ai_dsh?_r=1&_t=ZS-9CARHusiaVr" },
   ],
 
   main: [
@@ -94,7 +95,7 @@ window.SITE = {
   },
 
   socials: [
-    { label: "تيك توك", url: "" },
+    { label: "تيك توك", url: "https://www.tiktok.com/@l_ai_dsh?_r=1&_t=ZS-9CARHusiaVr" },
     { label: "يوتيوب", url: "" },
     { label: "إنستغرام", url: "" },
   ],
