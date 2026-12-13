@@ -16,4 +16,8 @@
     <loc>https://mdpubgstore.github.io/lulua-hub/privacy.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://mdpubgstore.github.io/lulua-hub/terms.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>
