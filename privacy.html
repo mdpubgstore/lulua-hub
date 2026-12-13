@@ -42,12 +42,7 @@
     <h2>3) مدة الاحتفاظ</h2>
     <p>تُحفظ الأرقام والسجل على خادم الاستضافة بشكل مركّز، ويمكن مسحها كاملةً في أي وقت من لوحة التحكم الداخلية.</p>
 
-    <h2>4) طريقة الاعتراض (إيقاف التسجيل)</h2>
-    <p>اضغط الزر أدناه لإيقاف إرسال أي بيانات من متصفحك، ثم امسح بيانات الموقع إن رغبت. يمكنك إعادة التفعيل بحذف هذا الاختيار من إعدادات المتصفح.</p>
-    <button class="btn btn-primary" id="ops-off" type="button">إيقاف التسجيل من متصفحي</button>
-    <p id="ops-off-state" class="bio"></p>
-
-    <h2>5) التواصل</h2>
+    <h2>4) التواصل</h2>
     <p>لأي استفسار حول الخصوصية: واتساب https://api.whatsapp.com/send/?phone=966508881266 — تلجرام https://t.me/mdpubg90</p>
 
     <a class="btn btn-primary" href="terms.html">شروط الاستخدام</a>
@@ -55,36 +50,5 @@
   </div>
 </main>
 
-<script>
-(function () {
-  var KEY = "ops_off";
-  var btn = document.getElementById("ops-off");
-  var state = document.getElementById("ops-off-state");
-  function render() {
-    var off = null;
-    try { off = localStorage.getItem(KEY); } catch (e) {}
-    state.textContent = off === "1"
-      ? "التسجيل موقوف حاليًا من هذا المتصفح."
-      : "التسجيل مفعّل حاليًا من هذا المتصفح.";
-    btn.textContent = off === "1" ? "إعادة تفعيل التسجيل" : "إيقاف التسجيل من متصفحي";
-  }
-  btn.addEventListener("click", function () {
-    var off = null;
-    try { off = localStorage.getItem(KEY); } catch (e) {}
-    try {
-      if (off === "1") {
-        localStorage.removeItem(KEY);
-      } else {
-        localStorage.setItem(KEY, "1");
-        localStorage.removeItem("ops_queue");
-        localStorage.removeItem("ops_vid");
-        localStorage.removeItem("ops_last_visit");
-      }
-    } catch (e) {}
-    render();
-  });
-  render();
-})();
-</script>
 </body>
 </html>
