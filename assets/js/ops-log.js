@@ -13,6 +13,7 @@
     visit: { label: "زيارة", cls: "v" },
     chat: { label: "دردشة", cls: "c" },
     download: { label: "تحميل", cls: "d" },
+    login: { label: "دخول", cls: "n" },
   };
 
   function fmt(ts) {
@@ -35,7 +36,7 @@
       ? rows.slice(0, 200).map((e) => {
           const t = TYPES[e.type] || { label: e.type, cls: "" };
           return `<li class="ops-row"><span class="ops-tag ${t.cls}">${t.label}</span>
-            <span class="ops-item">${escapeHtml(e.item || "—")}</span>
+            <span class="ops-item">${escapeHtml(e.item || "—")}${e.name ? ` <span class="ops-who">${escapeHtml(e.name)}</span>` : ""}</span>
             <span class="ops-time">${fmt(e.t)}</span></li>`;
         }).join("")
       : `<li class="ops-empty">لا توجد عمليات مطابقة.</li>`;
@@ -52,6 +53,14 @@
     $("ops-uniq").textContent = (data.visits && data.visits.unique) || 0;
     $("ops-chat").textContent = data.chat || 0;
     $("ops-dl").textContent = data.downloads || 0;
+    $("ops-logins").textContent = data.logins || 0;
+    const nm = data.names || {};
+    $("ops-names").innerHTML = Object.keys(nm)
+      .map((k) => ({ k: k, n: (nm[k] && nm[k].n) || 1, last: (nm[k] && nm[k].last) || 0 }))
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 60)
+      .map((x) => `<span class="ops-who" title="آخر دخول">${escapeHtml(x.k)} · ${x.n}</span>`)
+      .join("");
     all = Array.isArray(data.log) ? data.log : [];
     render();
   }

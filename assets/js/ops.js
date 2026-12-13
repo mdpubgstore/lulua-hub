@@ -66,9 +66,13 @@
       });
   }
 
+  function name() {
+    try { return localStorage.getItem("ops_name") || ""; } catch (e) { return ""; }
+  }
+
   function track(type, item) {
     if (optedOut()) return;
-    queue({ type: type, item: item || "", vid: vid(), t: Date.now() });
+    queue({ type: type, item: item || "", vid: vid(), name: name(), t: Date.now() });
     flush();
   }
 
@@ -83,6 +87,8 @@
   window.OPS = {
     track: track,
     pageview: pageview,
+    name: name,
+    setName(v) { try { localStorage.setItem("ops_name", String(v || "").slice(0, 40)); } catch (e) {} },
     endpoint: ENDPOINT,
     /* قراءة السجل للوحة التحكم */
     load(pin) {

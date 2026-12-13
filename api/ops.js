@@ -45,11 +45,14 @@ const EMPTY = () => ({
   visits: { total: 0, unique: 0 },
   chat: 0,
   downloads: 0,
+  logins: 0,
   byItem: {},
+  names: {},
   vids: [],
   log: [],
   updated: 0,
 });
+const MAX_NAMES = 300;
 
 /* طبقة التخزين الدائم:
    1) Vercel Blob  (BLOB_READ_WRITE_TOKEN)
@@ -99,6 +102,8 @@ async function readStore() {
     const s = Object.assign(EMPTY(), j);
     s.visits = Object.assign({ total: 0, unique: 0 }, j.visits);
     s.byItem = j.byItem || {};
+    s.names = j.names || {};
+    s.logins = j.logins || 0;
     s.log = Array.isArray(j.log) ? j.log : [];
     s.vids = Array.isArray(j.vids) ? j.vids : [];
     return { store: s, ready: true };
@@ -129,8 +134,8 @@ async function writeStore(store) {
   }
 }
 
-function pushLog(store, type, item) {
-  store.log.unshift({ t: Date.now(), type: type, item: item || "" });
+function pushLog(store, type, item, name) {
+  store.log.unshift({ t: Date.now(), type: type, item: item || "", name: name || "" });
   if (store.log.length > MAX_LOG) store.log.length = MAX_LOG;
 }
 
@@ -178,22 +183,49 @@ module.exports = async function handler(req, res) {
   const type = String(body.type || "");
   const item = String(body.item || "").slice(0, 120);
   const vid = String(body.vid || "").slice(0, 64);
+  const nm = String(body.name || "").trim().slice(0, 40);
+
+  /* تسجيل/تحديث اسم المستخدم (اختياري، من اختيار الزائر) */
+  const touchName = () => {
+    if (!nm) return;
+    const cur = store.names[nm] || { first: Date.now(), n: 0 };
+    cur.last = Date.now();
+    cur.n = (cur.n || 0) + 1;
+    store.names[nm] = cur;
+    if (Object.keys(store.names).length > MAX_NAMES) {
+      const oldest = Object.keys(store.names)
+        .sort((a, b) => (store.names[a].last || 0) - (store.names[b].last || 0))[0];
+      if (oldest) delete store.names[oldest];
+    }
+  };
+
+  if (type === "login") {
+    store.logins = (store.logins || 0) + 1;
+    touchName();
+    pushLog(store, "login", nm || "دخول", nm);
+    const ok = await writeStore(store);
+    if (!ok) return res.status(502).json({ error: "write" });
+    return res.status(200).json({ ok: true });
+  }
 
   if (type === "visit") {
     store.visits.total = (store.visits.total || 0) + 1;
+    touchName();
     if (vid && store.vids.indexOf(vid) === -1) {
       store.vids.unshift(vid);
       if (store.vids.length > MAX_VIDS) store.vids.length = MAX_VIDS;
       store.visits.unique = (store.visits.unique || 0) + 1;
     }
-    pushLog(store, "visit", item);
+    pushLog(store, "visit", item, nm);
   } else if (type === "chat") {
     store.chat = (store.chat || 0) + 1;
-    pushLog(store, "chat", item || "الدردشة الفورية");
+    touchName();
+    pushLog(store, "chat", item || "الدردشة الفورية", nm);
   } else if (type === "download") {
     store.downloads = (store.downloads || 0) + 1;
     store.byItem[item] = (store.byItem[item] || 0) + 1;
-    pushLog(store, "download", item);
+    touchName();
+    pushLog(store, "download", item, nm);
   } else {
     return res.status(400).json({ error: "type" });
   }

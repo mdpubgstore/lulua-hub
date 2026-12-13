@@ -37,6 +37,18 @@
 </head>
 <body>
 
+<!-- بوابة تسجيل الاسم (مرة واحدة لكل جهاز) -->
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-label="تسجيل الاسم">
+  <div class="gate-card">
+    <img src="assets/img/logo-232.webp" alt="" width="72" height="72" class="gate-logo" />
+    <h2>أهلًا بك في AI- @L-ai-dsh</h2>
+    <p>اكتب اسمك للدخول إلى الموقع</p>
+    <input id="gate-name" type="text" placeholder="اسمك" maxlength="40" autocomplete="name" enterkeyhint="go" />
+    <button id="gate-go" class="btn btn-primary" type="button">دخول</button>
+    <small>لا يُشترط نوع الحروف أو اللغة — أي اسم مقبول.</small>
+  </div>
+</div>
+
 <main class="card">
 
   <!-- الهوية -->
@@ -97,7 +109,10 @@
       <div class="ops-stat"><b id="ops-uniq">0</b><span>زائر فريد</span></div>
       <div class="ops-stat"><b id="ops-chat">0</b><span>دردشة</span></div>
       <div class="ops-stat"><b id="ops-dl">0</b><span>تحميل</span></div>
+      <div class="ops-stat"><b id="ops-logins">0</b><span>دخول بالاسم</span></div>
     </div>
+
+    <div class="ops-names" id="ops-names"></div>
 
     <div class="ops-tools">
       <input id="ops-q" type="search" placeholder="بحث سريع في السجل…" aria-label="بحث" />
@@ -110,6 +125,7 @@
       <button type="button" data-f="visit" aria-selected="false">زيارات</button>
       <button type="button" data-f="chat" aria-selected="false">دردشة</button>
       <button type="button" data-f="download" aria-selected="false">تحميلات</button>
+      <button type="button" data-f="login" aria-selected="false">دخول</button>
     </div>
 
     <ul class="ops-log" id="ops-log"></ul>
@@ -180,6 +196,25 @@
 <script src="assets/js/chat-sheet.js?v=__V__"></script>
 <script src="assets/js/ops-log.js?v=__V__"></script>
 <script>window.OPS && window.OPS.pageview();</script>
+<script>
+(function () {
+  var g = document.getElementById("gate");
+  if (!g || !window.OPS) return;
+  var input = document.getElementById("gate-name");
+  function open() { g.hidden = false; document.body.style.overflow = "hidden"; setTimeout(function () { input.focus(); }, 60); }
+  function close() { g.hidden = true; document.body.style.overflow = ""; }
+  if (window.OPS.name()) { close(); } else { open(); }
+  function go() {
+    var v = (input.value || "").replace(/^\s+|\s+$/g, "");
+    if (!v) { input.focus(); return; }
+    window.OPS.setName(v);
+    window.OPS.track("login", "دخول");
+    close();
+  }
+  document.getElementById("gate-go").addEventListener("click", go);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+})();
+</script>
 <script>
 /* تحديث تلقائي: يقارن إصدار الصفحة مع version.json ويعيد التحميل عند نشر جديد */
 (() => {
