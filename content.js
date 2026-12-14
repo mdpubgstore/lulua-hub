@@ -160,6 +160,15 @@ window.SITE = {
   skills: [
     {
       type: "skill",
+      title: "مهارة المونتاج — Remotion Cinematic Polish",
+      desc: "مهارة المونتاج: تعليمات جاهزة يتبعها النموذج عند صناعة أو تعديل فيديو موشن جرافيك بـ Remotion — تحافظ على نفس شكل الشخصية وملابسها بين المشاهد، وحركة طبيعية للأجزاء المنفصلة (رأس، ذراع، ساق) مع تعبيرات وجه متغيرة، ومنع العناصر فوق المكتب أو النسخ المكررة أو الأشباح، وتزامن المؤثرات الصوتية والموسيقى مع الحركة. أربع قواعد قصيرة تُطبَّق تلقائيًا على أي فيديو Remotion. — English: professional rules for building and polishing Remotion motion-graphics videos — character continuity, joint-based rigging with expressions, zero visual glitches (no desk overlaps, duplicates or ghosts), and frame-locked SFX & music sync.",
+      keywords: "مونتاج remotion cinematic polish موشن جرافيك شخصية مفاصل تعبيرات صوتيات تزامن",
+      tag: "مهارة",
+      url: "assets/files/remotion-cinematic-polish.md",
+      download: true,
+    },
+    {
+      type: "skill",
       title: "حزمة الرسم المعماري — Archify 3.3.0",
       desc: "تأخذ وصفًا نصيًا أو مشروعًا وتُخرجه مخططًا معماريًا أو تدفقيًا تفاعليًا بصيغة HTML قابلة للفتح والمشاركة. تدعم عشرة أنواع من المخططات، وتراجع كل مخطط آليًا قبل التسليم. مناسبة لشرح الأنظمة ومقارنة الخيارات وتوثيق المشاريع. — تحذير أمني: فحص SkillSpector صنّف الحزمة CRITICAL / DO_NOT_INSTALL (خطر 100، 73 ملاحظة) لوجود سكربتات تنفيذية كبيرة لم تُفحص بالكامل وملاحظات صلاحيات؛ تُنشر للتنزيل والمراجعة فقط، ولا تُثبَّت أو تُشغَّل قبل فحصك الشخصي.",
       keywords: "archify مخطط معماري تدفقي sequence erd توثيق أنظمة قياس HTML skill",
