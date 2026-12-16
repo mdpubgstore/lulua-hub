@@ -160,6 +160,15 @@ window.SITE = {
   skills: [
     {
       type: "skill",
+      title: "مهارة اكتشاف المهارات — Find Skills",
+      desc: "تساعدك على اكتشاف مهارات الوكائل وتنصيبها من منظومة المهارات المفتوحة عبر أوامر Skills CLI (البحث `npx skills find`، التنصيب `npx skills add`، التحديث `npx skills update`) مع دليل skills.sh — تحدّد المجال والمهمة، تتحقق من جودة النتيجة قبل التوصية (عدد التنصيبات، سمعة المصدر، نجوم المستودع)، ثم تعرض الخيارات وأمر التنصيب الجاهز. — English: discover and install agent skills from the open skills ecosystem — search, install and update via the Skills CLI, check quality (install count, source reputation, GitHub stars) before recommending, then present ready-to-run install commands.",
+      keywords: "find-skills اكتشاف مهارات تنصيب skills cli skills.sh بحث مهارة",
+      tag: "مهارة",
+      url: "assets/files/find-skills.md",
+      download: true,
+    },
+    {
+      type: "skill",
       title: "مهارة المونتاج — Remotion Cinematic Polish",
       desc: "مهارة المونتاج: تعليمات جاهزة يتبعها النموذج عند صناعة أو تعديل فيديو موشن جرافيك بـ Remotion — تحافظ على نفس شكل الشخصية وملابسها بين المشاهد، وحركة طبيعية للأجزاء المنفصلة (رأس، ذراع، ساق) مع تعبيرات وجه متغيرة، ومنع العناصر فوق المكتب أو النسخ المكررة أو الأشباح، وتزامن المؤثرات الصوتية والموسيقى مع الحركة. أربع قواعد قصيرة تُطبَّق تلقائيًا على أي فيديو Remotion. — English: professional rules for building and polishing Remotion motion-graphics videos — character continuity, joint-based rigging with expressions, zero visual glitches (no desk overlaps, duplicates or ghosts), and frame-locked SFX & music sync.",
       keywords: "مونتاج remotion cinematic polish موشن جرافيك شخصية مفاصل تعبيرات صوتيات تزامن",
