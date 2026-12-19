@@ -21,7 +21,8 @@
   const items = (source || []).filter(
     (it) =>
       (typeof it.url === "string" && it.url.trim().length > 0) ||
-      it.type === "skill"
+      it.type === "skill" ||
+      it.type === "link"
   );
   const profile = S.profile || {};
 
