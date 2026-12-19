@@ -25,6 +25,7 @@ window.PROFILE = {
   grid: [
     { label: "الملفات", icon: "folder", url: "resources.html?cat=file" },
     { label: "المهارات", icon: "brain", url: "resources.html?cat=skill" },
+    { label: "الروابط", icon: "globe", url: "resources.html?cat=link" },
   ],
 
   footer: {
@@ -814,6 +815,11 @@ window.SITE = {
       keywords: "vox-explainer مهارة skill",
       tag: "مهارة",
     },
+  ],
+
+  /* ===== قسم الروابط — بيانات مستقلة ===== */
+  links: [
+    { type: "link", title: "نماذج مجانية أجرّبها", desc: "روابط لأدوات ونماذج أستعملها في التجارب اليومية.", keywords: "نماذج مجانيه روابط تجارب", tag: "روابط", url: "" },
   ],
 
   /* ===== مسودات غير منشورة (بلا ملف/رابط) — لا تظهر في الموقع ===== */

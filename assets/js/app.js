@@ -6,10 +6,17 @@
   const SECTIONS = {
     file: { key: "files", label: "ملفات" },
     skill: { key: "skills", label: "مهارات" },
+    link: { key: "links", label: "روابط" },
   };
   const wanted = new URLSearchParams(location.search).get("cat");
   const section = SECTIONS[wanted];
   const source = section && Array.isArray(S[section.key]) ? S[section.key] : S.items;
+  /* الزر العلوي: «الرئيسية» أو «الكل» حسب وجود تصنيف محدد */
+  const backBtn = document.querySelector("a.home");
+  if (backBtn && wanted) {
+    backBtn.setAttribute("href", "resources.html");
+    backBtn.innerHTML = backBtn.innerHTML.replace("الرئيسية", "الكل");
+  }
   /* تُعرض العناصر التي لها رابط/ملف فعلي، والمهارات تُعرض بوصفها حتى بلا ملف */
   const items = (source || []).filter(
     (it) =>

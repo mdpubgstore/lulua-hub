@@ -110,6 +110,7 @@
     if (!url) return null;
     const m = /[?&]cat=([a-z]+)/.exec(url);
     if (m && m[1] === "skill") return (S.skills || []).length;
+    if (m && m[1] === "link") return (S.links || []).length;
     if (m) return liveItems.filter((it) => it.type === m[1]).length;
     if (/resources\.html$/.test(url)) return liveItems.filter((it) => it.type === "file").length;
     return null;
