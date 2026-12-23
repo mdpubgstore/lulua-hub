@@ -18,6 +18,15 @@
   .step h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .step h2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--cream); font-size: 14px; display: grid; place-items: center; flex: 0 0 auto; }
   .step p { font-size: 13.5px; color: var(--muted); font-weight: 700; line-height: 1.9; }
+  .step .method { border-radius: 14px; padding: 14px; margin-top: 10px; }
+  .step .method.a { background: rgba(184,67,44,.08); border: 1.5px solid rgba(184,67,44,.45); }
+  .step .method.b { background: rgba(11,33,73,.06); border: 1.5px solid rgba(11,33,73,.4); }
+  .step .method h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .step .method.a h3 { color: #b8432c; }
+  .step .method.b h3 { color: #0b2149; }
+  .step .method p { font-size: 13.5px; color: var(--muted); font-weight: 700; line-height: 1.9; }
+  .step .method.a p { color: #8a3527; }
+  .step .method.b p { color: #2a4a7a; }
   .step code { background: var(--navy); color: #9fe8c0; padding: 3px 8px; border-radius: 6px; font-size: 13px; direction: ltr; display: inline-block; }
   .step .warn { background: rgba(184,67,44,.10); border: 1px solid rgba(184,67,44,.3); border-radius: 12px; padding: 10px 13px; font-size: 13px; color: var(--salmon-dark); font-weight: 700; line-height: 1.9; margin-top: 10px; }
   .cta { width: 100%; min-height: 56px; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -46,16 +55,20 @@
       <h2><span class="n">2</span> فتح مشغّل الأوامر المناسب</h2>
       <p>اختر الطريقة التي تملك تطبيقها:</p>
 
-      <p><b>الطريقة أ — Termux:</b></p>
-      <p>• افتح تطبيق <b>Termux</b> من شاشة التطبيقات.<br>
-         • سيظهر لك شريط أوامر جاهز (يبدأ بـ <code>$</code>).<br>
-         • اكتب أمر التشغيل في الخطوة3 مباشرة — لا تحتاج <code>su</code> يدويًا، السكربت سيفعل ذلك.</p>
+      <div class="method a">
+        <h3>الطريقة أ — Termux 🔴</h3>
+        <p>• افتح تطبيق <b>Termux</b> من شاشة التطبيقات.<br>
+           • سيظهر لك شريط أوامر جاهز (يبدأ بـ <code>$</code>).<br>
+           • اكتب أمر التشغيل في الخطوة3 مباشرة — لا تحتاج <code>su</code> يدويًا، السكربت سيفعل ذلك.</p>
+      </div>
 
-      <p style="margin-top:10px"><b>الطريقة ب — MT Manager:</b></p>
-      <p>• افتح تطبيق <b>MT Manager</b> ← اذهب إلى مجلد <b>Download</b>.<br>
-         • اضغط مطولاً على الملف <code>pubg-cleaner-root.sh</code> ← اختر <b>فتح بـ / Run</b>.<br>
-         • إن ظهر لك طلب إذن <b>SU</b> اضغط <b>منح</b>.<br>
-         • سينفّذ الملف مباشرة وتشاهد النتائج على الشاشة.</p>
+      <div class="method b">
+        <h3>الطريقة ب — MT Manager 🔵</h3>
+        <p>• افتح تطبيق <b>MT Manager</b> ← اذهب إلى مجلد <b>Download</b>.<br>
+           • اضغط مطولاً على الملف <code>pubg-cleaner-root.sh</code> ← اختر <b>فتح بـ / Run</b>.<br>
+           • إن ظهر لك طلب إذن <b>SU</b> اضغط <b>منح</b>.<br>
+           • سينفّذ الملف مباشرة وتشاهد النتائج على الشاشة.</p>
+      </div>
 
       <div class="warn">⚠ الطريقة أ تحتاج تطبيق Termux مثبّتًا، والطريقة ب تحتاج MT Manager مثبّتًا.<br>كلاهما يحتاج صلاحية <b>su (روت)</b> — السكربت سيتحقق منها أولًا ويتوقف إن لم تتوفر.</div>
     </section>
