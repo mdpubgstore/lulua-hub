@@ -25,6 +25,11 @@
   .step .method.a h3 { color: #b8432c; }
   .step .method.b h3 { color: #0b2149; }
   .step .method p { font-size: 13.5px; color: var(--muted); font-weight: 700; line-height: 1.9; }
+  .step .method .dl { display: inline-block; font-weight: 800; padding: 7px 14px; border-radius: 10px; text-decoration: none; margin-bottom: 6px; }
+  .step .method.a .dl { background: #b8432c; color: #fff; }
+  .step .method.a .dl:hover { background: #9c3a25; }
+  .step .method.b .dl { background: #0b2149; color: #fff; }
+  .step .method.b .dl:hover { background: #081a3a; }
   .step .method.a p { color: #8a3527; }
   .step .method.b p { color: #2a4a7a; }
   .step code { background: var(--navy); color: #9fe8c0; padding: 3px 8px; border-radius: 6px; font-size: 13px; direction: ltr; display: inline-block; }
@@ -57,14 +62,16 @@
 
       <div class="method a">
         <h3>الطريقة أ — Termux 🔴</h3>
-        <p>• افتح تطبيق <b>Termux</b> من شاشة التطبيقات.<br>
+        <p>• <a class="dl" href="https://github.com/mdpubgstore/lulua-hub/releases/download/apps-v1/Termux_0.118.3_arm64-v8a.apk" download>⬇ للتحميل — Termux</a><br>
+           • افتح تطبيق <b>Termux</b> من شاشة التطبيقات.<br>
            • سيظهر لك شريط أوامر جاهز (يبدأ بـ <code>$</code>).<br>
            • اكتب أمر التشغيل في الخطوة3 مباشرة — لا تحتاج <code>su</code> يدويًا، السكربت سيفعل ذلك.</p>
       </div>
 
       <div class="method b">
         <h3>الطريقة ب — MT Manager 🔵</h3>
-        <p>• افتح تطبيق <b>MT Manager</b> ← اذهب إلى مجلد <b>Download</b>.<br>
+        <p>• <a class="dl" href="https://github.com/mdpubgstore/lulua-hub/releases/download/apps-v1/MT_Manager_2.26.12.apk" download>⬇ للتحميل — MT Manager</a><br>
+           • افتح تطبيق <b>MT Manager</b> ← اذهب إلى مجلد <b>Download</b>.<br>
            • اضغط مطولاً على الملف <code>pubg-cleaner-root.sh</code> ← اختر <b>فتح بـ / Run</b>.<br>
            • إن ظهر لك طلب إذن <b>SU</b> اضغط <b>منح</b>.<br>
            • سينفّذ الملف مباشرة وتشاهد النتائج على الشاشة.</p>
