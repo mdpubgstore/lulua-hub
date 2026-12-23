@@ -20,7 +20,7 @@ window.PROFILE = {
 
   main: [
     { label: "الدردشة الفورية", icon: "chat", url: "chat.html", live: true, style: "primary" },
-    { label: "منظّف PUBG", icon: "clean", url: "cleaner.html", style: "outline" },
+    { label: "منظّف PUBG", icon: "clean", url: "steps.html", style: "outline" },
   ],
 
   grid: [
