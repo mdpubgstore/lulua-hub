@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>منظّف PUBG — AI- @L-ai-dsh</title>
+<meta name="description" content="سكربت تنظيف PUBG بضغطة زر: مسح الكاش وسجلات الكراش مع نسخة احتياطية لإعدادات اللاعب، ولا يمس بيانات الحساب." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://lulua-chat.vercel.app https://generativelanguage.googleapis.com https://text.pollinations.ai; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta name="theme-color" content="#fcf4db" />
+<link rel="canonical" href="https://mdpubgstore.github.io/lulua-hub/cleaner.html" />
+<link rel="icon" href="assets/img/favicon.png" />
+<link rel="stylesheet" href="assets/css/bio.css" />
+<style>
+  .clean-wrap { display: flex; flex-direction: column; gap: 16px; }
+  .clean-hero { text-align: center; }
+  .clean-hero h1 { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .clean-hero p { font-size: 14px; color: var(--muted); font-weight: 700; line-height: 1.9; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .badge { font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: rgba(184,67,44,.14); color: var(--salmon-dark); }
+  .badge.ok { background: rgba(15,122,63,.16); color: #0f7a3f; }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .step .n { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--cream); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+  .step .t { font-size: 13.5px; color: var(--muted); font-weight: 700; line-height: 1.85; }
+  .step .t b { color: var(--navy); }
+  .cta { width: 100%; min-height: 56px; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .diff { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .diff h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .diff ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 5px; }
+  .diff li { font-size: 13px; color: var(--muted); font-weight: 700; line-height: 1.8; }
+  .diff li.no { color: var(--salmon-dark); }
+  .note { font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.9; background: rgba(11,33,73,.05); border-radius: 14px; padding: 12px 14px; }
+  .note b { color: var(--navy); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="clean-wrap">
+
+    <header class="clean-hero">
+      <h1>🧹 منظّف PUBG</h1>
+      <p>سكربت تنظيف بضغطة زر: يمسح الكاش وسجلات الكراش وملفات UE4 المؤقتة التي تسبب التقطيع، ويحفظ إعداداتك أولًا — بلا أي مساس ببيانات حسابك.</p>
+      <div class="badge-row">
+        <span class="badge ok">يعمل بلا إنترنت</span>
+        <span class="badge ok">نسخة احتياطية تلقائية</span>
+        <span class="badge">يكتشف الحزم تلقائيًا</span>
+      </div>
+    </header>
+
+    <button class="btn btn-primary cta" id="dlBtn" type="button">
+      ⬇ تنزيل سكربت التنظيف (11KB)
+    </button>
+
+    <section class="steps">
+      <div class="step"><span class="n">1</span><span class="t"><b>نزّل الملف</b> ثم انسخه إلى مجلد الهاتف الداخلي (أي مكان تريده).</span></div>
+      <div class="step"><span class="n">2</span><span class="t"><b>شغّله بضغط زر واحدة</b> عبر تطبيق يدعم سكربتات أندرويد (مثل Termux أو أي مشغّل Shell بصلاحية كاشيت/روت).</span></div>
+      <div class="step"><span class="n">3</span><span class="t"><b>شاهد النتيجة على الشاشة:</b> الحزم المكتشفة، ما تم مسحه لكل لعبة، والحجم المسح فعليًا — ثم أعد فتح اللعبة.</span></div>
+      <div class="step"><span class="n">4</span><span class="t"><b>كل مرة بعد 5 مباريات</b> كفيلة بالحد من التقطيع وتقليل الكراش.</span></div>
+    </section>
+
+    <section class="diff">
+      <h3>✔ ما ينظّفه فعلًا</h3>
+      <ul>
+        <li>سجلات Magisk المؤقتة (CusKit / Logs)</li>
+        <li>سجلات الكراش وملفات <code>tss_tmp</code> المؤقتة</li>
+        <li>الكاش العام: volley، code_cache، app_bugly، no_backup، مجلد cache</li>
+        <li>كاش UE4: ProgramBinaryCache، Cache، Epic Games</li>
+        <li>سجلات UE4: Logs، UpdateInfo، GameErrorNoRecords، StatEventReportedFlag</li>
+        <li>مجلد Lobby المؤقت (يعاد تحميله آمنًا)</li>
+      </ul>
+      <h3 style="margin-top:12px">✘ ما لا يلمسه إطلاقًا (ممنوع)</h3>
+      <ul>
+        <li class="no">ملفات <code>/databases</code> (بيانات الحساب وآخر اقتران)</li>
+        <li class="no"><code>login-identifier.txt</code> (بصمة الحساب)</li>
+        <li class="no">ملفات <code>lib/</code> (مكوّنات اللعبة)</li>
+        <li class="no"><code>UserCustom.ini</code> (إعدادات اللاعب — يُنسخ قبل التنظيف فقط)</li>
+        <li class="no">أي ملفات حفظ أو تقدم في اللعبة</li>
+      </ul>
+    </section>
+
+    <p class="note"><b>تنبيه:</b> الأداة تعمل على <b>الكاش وسجلات الأخطاء فقط</b>، ولا تفك حظر الحسابات ولا تعدّل ملفات اللعبة — هذا ليس غرضها ولا يمكن لأي منظّف فعله.</p>
+
+    <a class="btn btn-outline" href="index.html">العودة إلى الرئيسية</a>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var URL = "https://github.com/mdpubgstore/lulua-hub/releases/download/pubg-cleaner-v1/pubg-cleaner.sh";
+  document.getElementById("dlBtn").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL;
+    a.download = "pubg-cleaner.sh";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (window.OPS) window.OPS.track("download", "منظّف PUBG — سكربت");
+  });
+})();
+</script>
+</body>
+</html>
