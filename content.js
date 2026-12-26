@@ -27,6 +27,7 @@ window.PROFILE = {
     { label: "الملفات", icon: "folder", url: "resources.html?cat=file" },
     { label: "المهارات", icon: "brain", url: "resources.html?cat=skill" },
     { label: "الروابط", icon: "globe", url: "resources.html?cat=link" },
+    { label: "الألعاب", icon: "game", url: "resources.html?cat=game" },
   ],
 
   footer: {
@@ -815,6 +816,19 @@ window.SITE = {
       desc: "شرح وثائقي قصير بأسلوب Vox (30–60 ثانية) بالكامل بالكود: ورق ممزق، نسيج نصف ظل، خط ضخم مكثّف وحركة على إطارين — بلا After Effects أو مولّد فيديو.",
       keywords: "vox-explainer مهارة skill",
       tag: "مهارة",
+    },
+  ],
+
+  /* ===== قسم الألعاب — بيانات مستقلة ===== */
+  games: [
+    {
+      type: "game",
+      title: "لعبة الحروف — لعبة عربية للعائلة والأصدقاء",
+      desc: "لعبة الحروف لعبة عربية ممتعة للعائلة والأصدقاء تجمع بين السرعة والتحدي والتعلم. تضيف أسماء اللاعبين وترتيبهم، ثم تبدأون بالإجابة على الفئات الخمس: إنسان، حيوان، نبات، جماد، مدينة — لجميع الحروف من أ إلى ي، مع مؤقت لكل خانة، ونقاط، وحلول مقترحة عند الخطأ. تعمل بدون إنترنت على أندرويد (APK)، وعلى آيفون والمتصفح كتطبيق PWA، مع حفظ تلقائي للتقدم.",
+      keywords: "لعبة حروف عربية عائلة أصدقاء إنسان حيوان نبات جماد مدينة apk pwa",
+      tag: "لعبة",
+      url: "https://github.com/mdpubgstore/lulua-hub/releases/download/huruf-game-v1.4/HurufGame-v1.4.apk",
+      download: true,
     },
   ],
 

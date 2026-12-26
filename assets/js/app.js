@@ -7,6 +7,7 @@
     file: { key: "files", label: "ملفات" },
     skill: { key: "skills", label: "مهارات" },
     link: { key: "links", label: "روابط" },
+    game: { key: "games", label: "ألعاب" },
   };
   const wanted = new URLSearchParams(location.search).get("cat");
   const section = SECTIONS[wanted];
@@ -22,11 +23,13 @@
     (it) =>
       (typeof it.url === "string" && it.url.trim().length > 0) ||
       it.type === "skill" ||
-      it.type === "link"
+      it.type === "link" ||
+      it.type === "game"
   );
   const profile = S.profile || {};
 
   const TYPES = {
+    game: { label: "لعبة", icon: '<rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M6.5 11.5h4M8.5 9.5v4M15.5 11h.01M17.5 13h.01"/>' },
     video: { label: "فيديو", icon: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="m10.5 9 4.5 3-4.5 3z"/>' },
     file: { label: "ملف", icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' },
     tool: { label: "أداة", icon: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.8 2.8 0 0 1-4-4z"/><path d="M17.5 3.5 21 7l-2.3 2.3-3.5-3.5z"/>' },
