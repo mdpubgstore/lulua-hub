@@ -10,6 +10,8 @@
     "ويمكنك التواصل مع الدعم الفني عبر:\nواتساب: https://wa.me/966508881266\nتلجرام: https://t.me/mdpubg90";
   const NEED_CONTACT = /(تواصل|أتواصل|اتواصل|رقم|واتس|واتساب|وتساب|تلجرام|تليجرام|دعم فني|\bsupport\b|\bcontact\b|whatsapp|telegram)/i;
   const HUMAN_ONLY = /(خارج ما أستطيع|لا أستطيع (التحقق|تأكيد|المساعدة في ذلك)|غير متوفر|لا تتوفر|لا أعرف|لست متأكد|أرسل تفاصيل أوضح|راجع سياسة|حسب سياسة|يتطلب (تدخل|مراجعة)|لا يمكنني الوصول)/i;
+  const ASK_HELP = /(ساعدني|ساعدوني|مساعدة|مشكلة|خطأ|عطل|ما يشتغل|لا يعمل|لا يشتغل|ما يفتح|توقف|معلق|إصلاح|اصلاح|why|problem|error|help)/i;
+  const STORE_ANSWER = /(google play|app store|متجر جوجل|جوجل بلاي|آب ستور|آبستور|الأب ستور)/i;
 
   function lastUserText(messages) {
     const list = (messages || []).filter((m) => m && m.role === "user" && !m.err);
@@ -38,7 +40,9 @@
     }
     if (hasLinks) return text;
     const q = lastUserText(messages);
-    const needed = NEED_CONTACT.test(q) || HUMAN_ONLY.test(text);
+    /* ردود التثبيت من المتجر الرسمي: بلا أي رابط تواصل */
+    if (STORE_ANSWER.test(text) && !ASK_HELP.test(q)) return text;
+    const needed = NEED_CONTACT.test(q) || ASK_HELP.test(q) || HUMAN_ONLY.test(text);
     return needed ? text + "\n\n" + SUPPORT_LINE : text;
   }
 
