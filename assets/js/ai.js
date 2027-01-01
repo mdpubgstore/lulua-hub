@@ -7,7 +7,7 @@
 
   /* عبارة الدعم الفني — تُضاف حرفيًا كما هي عند الحاجة */
   const SUPPORT_LINE =
-    "ويمكنك التواصل مع الدعم الفني عبر: واتساب https://api.whatsapp.com/send/?phone=966508881266 — تلجرام https://t.me/mdpubg90";
+    "ويمكنك التواصل مع الدعم الفني عبر:\nواتساب: https://wa.me/966508881266\nتلجرام: https://t.me/mdpubg90";
   const NEED_CONTACT = /(تواصل|أتواصل|اتواصل|رقم|واتس|واتساب|وتساب|تلجرام|تليجرام|دعم فني|\bsupport\b|\bcontact\b|whatsapp|telegram)/i;
   const HUMAN_ONLY = /(خارج ما أستطيع|لا أستطيع (التحقق|تأكيد|المساعدة في ذلك)|غير متوفر|لا تتوفر|لا أعرف|لست متأكد|أرسل تفاصيل أوضح|راجع سياسة|حسب سياسة|يتطلب (تدخل|مراجعة)|لا يمكنني الوصول)/i;
 
@@ -26,12 +26,12 @@
   function addSupport(reply, messages) {
     const text = (reply || "").trim();
     if (!text) return text;
-    const hasLinks = /api\.whatsapp\.com\/send|t\.me\/mdpubg90/.test(text);
+    const hasLinks = /wa\.me\/966508881266|t\.me\/mdpubg90|api\.whatsapp\.com\/send/.test(text);
     /* نسخة مترجمة أو معدّلة من العبارة → تُستبدل بالنص الحرفي المعتمد */
     if (hasLinks && !text.includes(SUPPORT_LINE)) {
       const rest = text
         .split("\n")
-        .filter((l) => !/api\.whatsapp\.com\/send|t\.me\/mdpubg90/i.test(l))
+        .filter((l) => !/api\.whatsapp\.com\/send|wa\.me\/966508881266|t\.me\/mdpubg90/i.test(l))
         .join("\n")
         .trim();
       return (rest ? rest + "\n\n" : "") + SUPPORT_LINE;
